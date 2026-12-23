@@ -1,0 +1,18 @@
+QUY TẮC: D7 T11 loại cửa sổ [reg,reg+7] chạm 17-18/11 (ĐK 10-18/11): 56.4% (n=997) vs T10 56.9% | Δ -0.50pp p=0.810 | số loại: 630
+QUY TẮC: R1-6 T11 loại cửa sổ chạm 17-18/11: 72.6% (n=572, loại 258) vs T10 73.2% | p=0.797
+   tương tự T10 (không có sự cố, nên không loại): n=835
+2026-10: 'Người cũ khác' n=252; trong đó học lần đầu trong tháng này: 252; reg_month: {'2026-09': 252}
+2026-11: 'Người cũ khác' n=78; trong đó học lần đầu trong tháng này: 78; reg_month: {'2026-10': 58, '2026-09': 20}
+Lần học quay lại sau nghỉ >=7 ngày (trong dữ liệu, mọi tháng): 1650 user: 1072
+A/B: nâng D7 từ 52% lên 54% cần ~9764 user/nhánh (power 80%, alpha 5%)
+A/B: nâng D7 từ 52% lên 55% cần ~4334 user/nhánh (power 80%, alpha 5%)
+A/B: nâng D7 từ 52% lên 57% cần ~1555 user/nhánh (power 80%, alpha 5%)
+MDE với 1.000 user/nhánh: ±6.3pp; với 400/nhánh: ±9.9pp
+                    visit→ĐK      D7  n_D7  visit→ĐK→D7 (%)
+acquisition_source                                         
+Community             0.0961  0.7212   391           6.9298
+Referral              0.0886  0.7308   260           6.4725
+Direct                0.0779  0.5860   343           4.5672
+Organic Search        0.0627  0.6240   484           3.9139
+Facebook              0.0474  0.4982   813           2.3590
+TikTok                0.0317  0.3444   720           1.0914

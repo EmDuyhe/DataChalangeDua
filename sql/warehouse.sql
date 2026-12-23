@@ -315,7 +315,7 @@ GROUP BY 1;
 -- 3.5 learner_mix: người học mỗi tháng, chia 3 loại (loại trừ nhau, ưu tiên theo thứ tự):
 --   'Đăng ký mới'            : đăng ký trong chính tháng đó
 --   'Học tiếp từ tháng trước': không phải mới, và có học ở tháng liền trước
---   'Người cũ khác'          : còn lại
+--   'Đăng ký trước, nay mới học': còn lại (với dữ liệu hiện có, tất cả đều học lần đầu trong tháng đó)
 CREATE VIEW mart.learner_mix AS
 WITH user_month AS (                              -- grain: user x tháng học
     SELECT DISTINCT
@@ -329,7 +329,7 @@ classified AS (
         CASE
             WHEN u.reg_month = cur.month THEN 'Đăng ký mới'
             WHEN prev.user_id IS NOT NULL THEN 'Học tiếp từ tháng trước'
-            ELSE 'Người cũ khác'
+            ELSE 'Đăng ký trước, nay mới học'
         END AS learner_type
     FROM user_month cur
     JOIN core.dim_user u ON u.user_id = cur.user_id
@@ -341,7 +341,7 @@ spine AS (                                        -- đủ 3 loại cho mỗi th
     SELECT DISTINCT month FROM user_month
 ),
 types AS (
-    SELECT * FROM (VALUES ('Đăng ký mới', 1), ('Học tiếp từ tháng trước', 2), ('Người cũ khác', 3)) t(learner_type, sort_order)
+    SELECT * FROM (VALUES ('Đăng ký mới', 1), ('Học tiếp từ tháng trước', 2), ('Đăng ký trước, nay mới học', 3)) t(learner_type, sort_order)
 )
 SELECT
     s.month,
@@ -379,3 +379,175 @@ FROM funnel f
 FULL JOIN su s ON s.date = f.date AND s.device = f.device
 CROSS JOIN core.params p
 WHERE COALESCE(f.date, s.date) BETWEEN p.activity_start AND p.as_of;
+
+-- =============================================================================
+-- 4. MART cho dashboard 5 trang (powerbi/DUA_Dashboard.pbip)
+-- =============================================================================
+
+-- 4.1 Các đợt đáng chú ý trong tháng 11. Danh sách được chọn SAU khi xem số liệu
+--     (mô tả, không phải kiểm định); đổi mốc thời gian chỉ cần sửa ở đây.
+CREATE TABLE core.dim_wave (
+    wave_order INTEGER PRIMARY KEY,
+    wave       VARCHAR NOT NULL,
+    start_date DATE    NOT NULL,
+    end_date   DATE    NOT NULL,
+    is_peak    BOOLEAN NOT NULL      -- true = đợt đăng ký cao điểm
+);
+INSERT INTO core.dim_wave VALUES
+    (3, '5–6/11',              DATE '2026-11-05', DATE '2026-11-06', true),
+    (4, '11–12/11',            DATE '2026-11-11', DATE '2026-11-12', true),
+    (5, '17–18/11 (lỗi mobile)', DATE '2026-11-17', DATE '2026-11-18', false),
+    (6, '23–24/11',            DATE '2026-11-23', DATE '2026-11-24', true);
+
+-- 4.2 dim_date kèm nhãn tháng, tuần và đợt
+CREATE VIEW mart.dim_date AS
+SELECT
+    d.*,
+    'T' || month(d.date_key)                         AS month_vn,
+    strftime(d.week_start, '%d/%m')                  AS week_label,
+    COALESCE(w.wave, CASE d.month_label
+        WHEN '2026-10' THEN 'Tháng 10'
+        WHEN '2026-11' THEN 'Ngày khác T11'
+        ELSE 'Ngoài kỳ' END)                         AS wave,
+    COALESCE(w.wave_order, CASE d.month_label
+        WHEN '2026-10' THEN 1 WHEN '2026-11' THEN 2 ELSE 9 END) AS wave_order,
+    COALESCE(w.is_peak, false)                       AS is_peak,
+    CASE d.iso_dow WHEN 7 THEN 'CN' ELSE 'Thứ ' || (d.iso_dow + 1) END AS weekday_vn,
+    -- cửa sổ D7 [ngày ĐK, +7] và cửa sổ quay lại [ngày học đầu +1, +6] có chạm sự cố mobile không
+    d.date_key BETWEEN i.start_date - 7 AND i.end_date     AS d7_hit,
+    d.date_key BETWEEN i.start_date - 6 AND i.end_date - 1 AS r16_hit
+FROM core.dim_date d
+CROSS JOIN (SELECT start_date, end_date FROM core.dim_wave WHERE wave_order = 5) i   -- sự cố 17–18/11
+LEFT JOIN core.dim_wave w ON d.date_key BETWEEN w.start_date AND w.end_date;
+
+-- 4.3 cohort_daily: ngày đăng ký x nguồn x thiết bị. Chỉ lưu tử và mẫu, tỷ lệ tính bằng measure.
+CREATE VIEW mart.cohort_daily AS
+SELECT
+    u.reg_date,
+    u.acquisition_source                       AS source,
+    u.registration_device                      AS device,
+    COUNT(*)                                   AS users,
+    COUNT(l.activated_d7)                      AS d7_eligible,
+    COUNT(*) FILTER (WHERE l.activated_d7)     AS d7_activated,
+    COUNT(l.returned_d1_6)                     AS r1_6_eligible,
+    COUNT(*) FILTER (WHERE l.returned_d1_6)    AS r1_6_returned,
+    COUNT(l.returned_d7_13)                    AS r7_13_eligible,
+    COUNT(*) FILTER (WHERE l.returned_d7_13)   AS r7_13_returned
+FROM core.dim_user u
+JOIN core.fact_user_lifecycle l USING (user_id)
+GROUP BY ALL;
+
+-- 4.4 acquisition_source_daily: phễu theo ngày x nguồn x thiết bị (gộp trước khi nối)
+CREATE VIEW mart.acquisition_source_daily AS
+WITH su AS (
+    SELECT reg_date AS date, acquisition_source AS source, registration_device AS device,
+           COUNT(*) AS signups
+    FROM core.dim_user GROUP BY ALL
+)
+SELECT
+    COALESCE(f.acq_date, s.date)               AS date,
+    COALESCE(f.source, s.source)               AS source,
+    COALESCE(f.device, s.device)               AS device,
+    COALESCE(f.visit_sessions, 0)              AS visits,
+    COALESCE(f.signup_started_sessions, 0)     AS started,
+    COALESCE(s.signups, 0)                     AS signups
+FROM core.fact_acquisition_daily f
+FULL JOIN su s ON s.date = f.acq_date AND s.source = f.source AND s.device = f.device
+CROSS JOIN core.params p
+WHERE COALESCE(f.acq_date, s.date) BETWEEN p.activity_start AND p.as_of;
+
+-- 4.5 first_learning_daily: theo NGÀY HỌC ĐẦU TIÊN (khác cohort_daily: theo ngày đăng ký).
+--   Chỉ người đăng ký từ activity_start để ngày học đầu không bị cắt.
+CREATE VIEW mart.first_learning_daily AS
+SELECT
+    l.first_date,
+    l.reg_month,
+    COUNT(*)                                   AS starters,
+    COUNT(l.returned_d1_6)                     AS r1_6_eligible,
+    COUNT(*) FILTER (WHERE l.returned_d1_6)    AS r1_6_returned
+FROM core.fact_user_lifecycle l
+CROSS JOIN core.params p
+WHERE l.first_date IS NOT NULL AND l.reg_date >= p.activity_start
+GROUP BY ALL;
+
+-- 4.6 learning_frequency: tháng x số ngày học trong tháng của mỗi người
+CREATE VIEW mart.learning_frequency AS
+WITH um AS (
+    SELECT user_id, CAST(date_trunc('month', activity_date) AS DATE) AS month, COUNT(*) AS n
+    FROM core.fact_learning_day GROUP BY ALL
+)
+SELECT
+    month,
+    CASE WHEN n = 1 THEN '1 ngày' WHEN n = 2 THEN '2 ngày' WHEN n <= 4 THEN '3–4 ngày'
+         WHEN n <= 7 THEN '5–7 ngày' ELSE '8+ ngày' END          AS bucket,
+    CASE WHEN n = 1 THEN 1 WHEN n = 2 THEN 2 WHEN n <= 4 THEN 3
+         WHEN n <= 7 THEN 4 ELSE 5 END                           AS bucket_order,
+    COUNT(*)                                                     AS learners
+FROM um GROUP BY ALL;
+
+-- =============================================================================
+-- 5. MART bổ sung: ý tưởng lấy từ các sheet phân tích trong Excel, số tính lại từ 4 sheet gốc
+-- =============================================================================
+
+-- 5.1 d7_incident: D7 của T10, T11 ngoài sự cố và nhóm ĐK có cửa sổ 7 ngày chạm sự cố (sheet overview, weekly_quality)
+CREATE VIEW mart.d7_incident AS
+SELECT
+    CASE WHEN l.reg_month = DATE '2026-10-01' THEN 'T10'
+         WHEN d.d7_hit THEN 'ĐK 10–18/11' ELSE 'T11 còn lại' END AS label,
+    CASE WHEN l.reg_month = DATE '2026-10-01' THEN 1 WHEN d.d7_hit THEN 3 ELSE 2 END AS label_order,
+    COUNT(l.activated_d7)                      AS d7_eligible,
+    COUNT(*) FILTER (WHERE l.activated_d7)     AS d7_activated
+FROM core.fact_user_lifecycle l
+JOIN mart.dim_date d ON d.date_key = l.reg_date
+WHERE l.activated_d7 IS NOT NULL
+GROUP BY ALL;
+
+-- 5.2 d7_spread: chênh lệch D7 giữa nhóm cao nhất và thấp nhất của từng đặc điểm.
+--     Chỉ xét nhóm có khai báo và đủ 100 người (sheet region_analysis, experience_analysis, segment_growth)
+CREATE VIEW mart.d7_spread AS
+WITH base AS (
+    SELECT u.*, l.activated_d7 FROM core.dim_user u JOIN core.fact_user_lifecycle l USING (user_id)
+    WHERE l.activated_d7 IS NOT NULL
+),
+lv AS (
+    SELECT 'Kênh' AS trait, acquisition_source AS level, COUNT(*) AS n, AVG(CAST(activated_d7 AS INTEGER)) AS d7 FROM base GROUP BY 2
+    UNION ALL SELECT 'Thiết bị',   registration_device, COUNT(*), AVG(CAST(activated_d7 AS INTEGER)) FROM base GROUP BY 2
+    UNION ALL SELECT 'Nhóm người dùng', user_segment,   COUNT(*), AVG(CAST(activated_d7 AS INTEGER)) FROM base GROUP BY 2
+    UNION ALL SELECT 'Trình độ',   experience_level,    COUNT(*), AVG(CAST(activated_d7 AS INTEGER)) FROM base GROUP BY 2
+    UNION ALL SELECT 'Khu vực',    region,              COUNT(*), AVG(CAST(activated_d7 AS INTEGER)) FROM base GROUP BY 2
+)
+SELECT trait, (MAX(d7) - MIN(d7)) * 100 AS spread_points,
+       arg_max(level, d7) AS best_level, MAX(d7) AS best_d7, arg_min(level, d7) AS worst_level, MIN(d7) AS worst_d7
+FROM lv WHERE n >= 100 AND level <> '(Không khai báo)'
+GROUP BY trait;
+
+-- 5.3 start_delay: số ngày từ đăng ký đến buổi học đầu; -1 = chưa học trong 7 ngày (sheet overview)
+CREATE VIEW mart.start_delay AS
+SELECT u.acquisition_source AS source, u.registration_device AS device,
+       CASE WHEN l.activated_d7 THEN l.days_to_first ELSE -1 END AS delay_days,
+       COUNT(*) AS users
+FROM core.fact_user_lifecycle l JOIN core.dim_user u USING (user_id)
+WHERE l.activated_d7 IS NOT NULL
+GROUP BY ALL;
+
+-- 5.4 first_topic: chủ đề của buổi học đầu theo trình độ tự khai (sheet experience_analysis)
+CREATE VIEW mart.first_topic AS
+SELECT u.experience_level AS experience,
+       CASE u.experience_level WHEN 'Chưa có nền tảng' THEN 1 WHEN 'Cơ bản' THEN 2 WHEN 'Đã có kinh nghiệm' THEN 3 ELSE 4 END AS experience_order,
+       f.main_topic AS topic,
+       CASE f.main_topic WHEN 'Data Fundamentals' THEN 1 WHEN 'Excel' THEN 2 WHEN 'SQL' THEN 3
+                         WHEN 'Power BI' THEN 4 ELSE 5 END AS topic_order,
+       COUNT(*) AS learners
+FROM core.fact_user_lifecycle l
+JOIN core.fact_learning_day f ON f.user_id = l.user_id AND f.activity_date = l.first_date
+JOIN core.dim_user u ON u.user_id = l.user_id
+GROUP BY ALL;
+
+-- 5.5 month_retention: người học tháng 10, trong đó còn học tháng 11 (sheet segment_growth)
+CREATE VIEW mart.month_retention AS
+WITH um AS (SELECT DISTINCT user_id, month(activity_date) AS m FROM core.fact_learning_day)
+SELECT u.acquisition_source AS source, COUNT(*) AS learners_t10, COUNT(n.user_id) AS still_t11
+FROM um o JOIN core.dim_user u USING (user_id)
+LEFT JOIN um n ON n.user_id = o.user_id AND n.m = 11
+WHERE o.m = 10
+GROUP BY ALL;

@@ -1,0 +1,40 @@
+relationship 46e80423-4deb-5266-94db-b2986f53da9a
+	fromColumn: cohort_daily.reg_date
+	toColumn: dim_date.date_key
+
+relationship 818ad4d6-6d16-5689-9a3f-92da82abd498
+	fromColumn: acquisition_source_daily.date
+	toColumn: dim_date.date_key
+
+relationship 62271707-d5db-5fc0-9ac4-890b727b586c
+	fromColumn: first_learning_daily.first_date
+	toColumn: dim_date.date_key
+
+relationship f0adcb0d-fa1f-571a-b00d-e67865232927
+	fromColumn: daily_trend.date
+	toColumn: dim_date.date_key
+
+relationship d4dc4375-4651-57d8-ac11-6015cc0ff1a6
+	fromColumn: cohort_daily.source
+	toColumn: dim_source.source
+
+relationship 83a94602-4c1e-514b-82c4-450a5fe1579d
+	fromColumn: acquisition_source_daily.source
+	toColumn: dim_source.source
+
+relationship 13657e95-c54a-57f7-8ff9-87bb208f9109
+	fromColumn: cohort_daily.device
+	toColumn: dim_device.device
+
+relationship b7e52a65-3049-5436-8eee-fa74cab63d8a
+	fromColumn: acquisition_source_daily.device
+	toColumn: dim_device.device
+
+relationship cc599b62-680d-5c1e-81b3-2257f76b29de
+	fromColumn: start_delay.source
+	toColumn: dim_source.source
+
+relationship 87a2aa48-1005-5068-9c6d-0809b2d0adac
+	fromColumn: start_delay.device
+	toColumn: dim_device.device
+

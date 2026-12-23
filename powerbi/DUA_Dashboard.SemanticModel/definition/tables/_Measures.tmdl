@@ -1,0 +1,550 @@
+table _Measures
+	lineageTag: a56b093a-511a-4519-85be-ac05436f317e
+
+	measure 'Tháng BC' = DATE(2026,11,1)
+		formatString: MM/yyyy
+		displayFolder: Tham số
+		lineageTag: 0f76064a-6ba7-40eb-bc89-2a84d04caa33
+
+	measure 'Tháng trước' = EDATE([Tháng BC],-1)
+		formatString: MM/yyyy
+		displayFolder: Tham số
+		lineageTag: e3191384-a45a-4b94-bd0a-ae97838c29db
+
+	measure 'Đăng ký' = SUM(cohort_daily[users])
+		formatString: #,0
+		displayFolder: Chỉ số
+		lineageTag: e7bfa948-50b9-4f09-9d18-a19acfee1d81
+
+	measure 'Đăng ký T10' = VAR m = [Tháng trước] RETURN CALCULATE([Đăng ký], dim_date[month_start] = m)
+		formatString: #,0
+		displayFolder: Chỉ số
+		lineageTag: 75c984c0-ec22-426b-b973-ddeeb0422f3e
+
+	measure 'Đăng ký T11' = VAR m = [Tháng BC] RETURN CALCULATE([Đăng ký], dim_date[month_start] = m)
+		formatString: #,0
+		displayFolder: Chỉ số
+		lineageTag: be507453-9dfd-4e4f-96bc-b7377940fdfe
+
+	measure D7 = DIVIDE(SUM(cohort_daily[d7_activated]), SUM(cohort_daily[d7_eligible]))
+		formatString: 0.0%
+		displayFolder: Chỉ số
+		lineageTag: 51b4a446-4840-4e15-bf09-79cb4727442f
+
+	measure 'D7 T10' = VAR m = [Tháng trước] RETURN CALCULATE([D7], dim_date[month_start] = m)
+		formatString: 0.0%
+		displayFolder: Chỉ số
+		lineageTag: c129e10b-b458-4b55-8b14-ae87ecc97308
+
+	measure 'D7 T11' = VAR m = [Tháng BC] RETURN CALCULATE([D7], dim_date[month_start] = m)
+		formatString: 0.0%
+		displayFolder: Chỉ số
+		lineageTag: b9dcf88d-72eb-483f-9c51-2e240b91aa8b
+
+	measure 'Quay lại 1–6' = DIVIDE(SUM(cohort_daily[r1_6_returned]), SUM(cohort_daily[r1_6_eligible]))
+		formatString: 0.0%
+		displayFolder: Chỉ số
+		lineageTag: d3ce276f-d755-413c-b90f-49c95ae9d1aa
+
+	measure 'Quay lại 1–6 T10' = VAR m = [Tháng trước] RETURN CALCULATE([Quay lại 1–6], dim_date[month_start] = m)
+		formatString: 0.0%
+		displayFolder: Chỉ số
+		lineageTag: 81f2f2ff-f84c-459f-885d-3bea0e30d69d
+
+	measure 'Quay lại 1–6 T11' = VAR m = [Tháng BC] RETURN CALCULATE([Quay lại 1–6], dim_date[month_start] = m)
+		formatString: 0.0%
+		displayFolder: Chỉ số
+		lineageTag: cf318e30-9adf-4565-bbbc-a01cb3d3727b
+
+	measure 'Quay lại 7–13' = DIVIDE(SUM(cohort_daily[r7_13_returned]), SUM(cohort_daily[r7_13_eligible]))
+		formatString: 0.0%
+		displayFolder: Chỉ số
+		lineageTag: 03c1f0a3-1984-4bc3-a650-a0b2e235d419
+
+	measure 'Quay lại 7–13 T10' = VAR m = [Tháng trước] RETURN CALCULATE([Quay lại 7–13], dim_date[month_start] = m)
+		formatString: 0.0%
+		displayFolder: Chỉ số
+		lineageTag: bab33b44-e2f4-4c91-99bd-deec2a9c9210
+
+	measure 'Quay lại 7–13 T11' = VAR m = [Tháng BC] RETURN CALCULATE([Quay lại 7–13], dim_date[month_start] = m)
+		formatString: 0.0%
+		displayFolder: Chỉ số
+		lineageTag: b0aa9078-9de5-438d-8163-a34f1be62b76
+
+	measure 'Chưa học trong 7 ngày' = SUM(cohort_daily[d7_eligible]) - SUM(cohort_daily[d7_activated])
+		formatString: #,0
+		displayFolder: Chỉ số
+		lineageTag: d0f9c3d3-7be2-40ef-b97e-2f56748aaa9e
+
+	measure 'Chưa học trong 7 ngày T10' = VAR m = [Tháng trước] RETURN CALCULATE([Chưa học trong 7 ngày], dim_date[month_start] = m)
+		formatString: #,0
+		displayFolder: Chỉ số
+		lineageTag: 87f82b8a-4eb7-4abf-b721-5004a72b24fa
+
+	measure 'Chưa học trong 7 ngày T11' = VAR m = [Tháng BC] RETURN CALCULATE([Chưa học trong 7 ngày], dim_date[month_start] = m)
+		formatString: #,0
+		displayFolder: Chỉ số
+		lineageTag: 52bb1d0b-4512-40ee-9e08-e5a79824e563
+
+	measure 'Đủ quan sát D7' = SUM(cohort_daily[d7_eligible])
+		formatString: #,0
+		displayFolder: Chỉ số
+		lineageTag: ca1b2998-587e-4076-ab5d-1d64792319bb
+
+	measure 'Đủ quan sát D7 T10' = VAR m = [Tháng trước] RETURN CALCULATE([Đủ quan sát D7], dim_date[month_start] = m)
+		formatString: #,0
+		displayFolder: Chỉ số
+		lineageTag: e6ac63ce-a9e1-461e-9946-6b58c4cedff4
+
+	measure 'Đủ quan sát D7 T11' = VAR m = [Tháng BC] RETURN CALCULATE([Đủ quan sát D7], dim_date[month_start] = m)
+		formatString: #,0
+		displayFolder: Chỉ số
+		lineageTag: 9cf0633a-7922-42f5-aa5e-af6c38e4a584
+
+	measure 'Lượt truy cập' = SUM(acquisition_source_daily[visits])
+		formatString: #,0
+		displayFolder: Chỉ số
+		lineageTag: 93364a1c-cf2e-48d5-8e8a-67a75599a559
+
+	measure 'Lượt truy cập T10' = VAR m = [Tháng trước] RETURN CALCULATE([Lượt truy cập], dim_date[month_start] = m)
+		formatString: #,0
+		displayFolder: Chỉ số
+		lineageTag: fe8a5c6d-a0da-4e22-8cca-d10daa97b0ac
+
+	measure 'Lượt truy cập T11' = VAR m = [Tháng BC] RETURN CALCULATE([Lượt truy cập], dim_date[month_start] = m)
+		formatString: #,0
+		displayFolder: Chỉ số
+		lineageTag: d4058ab4-885e-45f5-9e12-40c9f1b64975
+
+	measure 'Đăng ký / truy cập' = DIVIDE(SUM(acquisition_source_daily[signups]), SUM(acquisition_source_daily[visits]))
+		formatString: 0.0%
+		displayFolder: Chỉ số
+		lineageTag: ab7166f6-201f-4c07-ade9-d805e9d53187
+
+	measure 'Đăng ký / truy cập T10' = VAR m = [Tháng trước] RETURN CALCULATE([Đăng ký / truy cập], dim_date[month_start] = m)
+		formatString: 0.0%
+		displayFolder: Chỉ số
+		lineageTag: e08ccc78-19fd-47cb-b5d0-817483ce270d
+
+	measure 'Đăng ký / truy cập T11' = VAR m = [Tháng BC] RETURN CALCULATE([Đăng ký / truy cập], dim_date[month_start] = m)
+		formatString: 0.0%
+		displayFolder: Chỉ số
+		lineageTag: 719786c2-5eb0-4f2a-92b9-20a7b74d5237
+
+	measure 'Hoàn tất đăng ký' = DIVIDE(SUM(acquisition_source_daily[signups]), SUM(acquisition_source_daily[started]))
+		formatString: 0.0%
+		displayFolder: Chỉ số
+		lineageTag: 9f274673-df3c-42c9-8d40-758010145a99
+
+	measure 'Hoàn tất đăng ký T10' = VAR m = [Tháng trước] RETURN CALCULATE([Hoàn tất đăng ký], dim_date[month_start] = m)
+		formatString: 0.0%
+		displayFolder: Chỉ số
+		lineageTag: 95e28dc3-974b-463e-b5f8-c9f50fba19dd
+
+	measure 'Hoàn tất đăng ký T11' = VAR m = [Tháng BC] RETURN CALCULATE([Hoàn tất đăng ký], dim_date[month_start] = m)
+		formatString: 0.0%
+		displayFolder: Chỉ số
+		lineageTag: 667006f5-f2d0-42ba-b352-498778b784a4
+
+	measure DAU = SUM(daily_trend[dau])
+		formatString: #,0
+		displayFolder: Chỉ số
+		lineageTag: 25ace78f-7bf9-4c7c-ab54-444e982b8925
+
+	measure 'DAU TB' = AVERAGE(daily_trend[dau])
+		formatString: #,0
+		displayFolder: Chỉ số
+		lineageTag: b9a1be3e-9822-40a7-9af8-fba1a9eae78d
+
+	measure 'DAU TB T10' = VAR m = [Tháng trước] RETURN CALCULATE([DAU TB], dim_date[month_start] = m)
+		formatString: #,0
+		displayFolder: Chỉ số
+		lineageTag: 687b4587-f574-4d42-8b6f-e01cb3846f17
+
+	measure 'DAU TB T11' = VAR m = [Tháng BC] RETURN CALCULATE([DAU TB], dim_date[month_start] = m)
+		formatString: #,0
+		displayFolder: Chỉ số
+		lineageTag: 32b5d638-9681-4fe5-bfe9-22f8fc44f70f
+
+	measure 'DAU mobile' = SUM(daily_trend[dau_mobile])
+		formatString: #,0
+		displayFolder: Chỉ số
+		lineageTag: a7bff361-750d-4b76-91c3-2924ff873b63
+
+	measure 'Đăng ký / ngày' = DIVIDE([Đăng ký], COUNTROWS(daily_trend))
+		formatString: #,0.0
+		displayFolder: Chỉ số
+		lineageTag: f4d8848f-48a3-49bd-b0ff-001204744185
+
+	measure 'Đăng ký / ngày T10' = VAR m = [Tháng trước] RETURN CALCULATE([Đăng ký / ngày], dim_date[month_start] = m)
+		formatString: #,0.0
+		displayFolder: Chỉ số
+		lineageTag: 51d11bfb-f41c-49bb-8a5c-a04316746e91
+
+	measure 'Đăng ký / ngày T11' = VAR m = [Tháng BC] RETURN CALCULATE([Đăng ký / ngày], dim_date[month_start] = m)
+		formatString: #,0.0
+		displayFolder: Chỉ số
+		lineageTag: e5fc9f92-3ee2-4ef9-801d-b1c9c66f5860
+
+	measure 'Người học T10' = VAR m = [Tháng trước] RETURN CALCULATE(SUM(kpi_monthly[learners]), kpi_monthly[month] = m)
+		formatString: #,0
+		displayFolder: Chỉ số
+		lineageTag: edeb31cc-fd84-4bf6-972e-81cb86678379
+
+	measure 'Người học mới T10' = VAR m = [Tháng trước] RETURN CALCULATE(SUM(learner_mix[learners]), learner_mix[month] = m, learner_mix[learner_type] = "Đăng ký mới")
+		formatString: #,0
+		displayFolder: Chỉ số
+		lineageTag: ee5fc6c5-94fb-4a70-9705-83baa85a3e80
+
+	measure 'Ngày học / người T10' = VAR m = [Tháng trước] RETURN CALCULATE(DIVIDE(SUM(kpi_monthly[learning_days]), SUM(kpi_monthly[learners])), kpi_monthly[month] = m)
+		formatString: 0.0
+		displayFolder: Chỉ số
+		lineageTag: b5bc9ea2-6d2f-4c03-b920-5fdc814770d0
+
+	measure 'Phút / ngày học T10' = VAR m = [Tháng trước] RETURN CALCULATE(AVERAGE(kpi_monthly[avg_minutes]), kpi_monthly[month] = m)
+		formatString: 0.0
+		displayFolder: Chỉ số
+		lineageTag: fb0b522d-d18d-40f4-8606-821be8816ccf
+
+	measure 'Tỷ trọng người học T10' = VAR m = [Tháng trước] RETURN DIVIDE(CALCULATE(SUM(learning_frequency[learners]), learning_frequency[month] = m), CALCULATE(SUM(learning_frequency[learners]), learning_frequency[month] = m, REMOVEFILTERS(learning_frequency[bucket], learning_frequency[bucket_order])))
+		formatString: 0.0%
+		displayFolder: Chỉ số
+		lineageTag: e50ad4d1-fe6d-484b-8486-b77faa20c402
+
+	measure 'Người học T11' = VAR m = [Tháng BC] RETURN CALCULATE(SUM(kpi_monthly[learners]), kpi_monthly[month] = m)
+		formatString: #,0
+		displayFolder: Chỉ số
+		lineageTag: aaf63447-2af4-4c03-b8fc-039a0a859bae
+
+	measure 'Người học mới T11' = VAR m = [Tháng BC] RETURN CALCULATE(SUM(learner_mix[learners]), learner_mix[month] = m, learner_mix[learner_type] = "Đăng ký mới")
+		formatString: #,0
+		displayFolder: Chỉ số
+		lineageTag: 4395db49-8d61-4240-8b11-90a651d52946
+
+	measure 'Ngày học / người T11' = VAR m = [Tháng BC] RETURN CALCULATE(DIVIDE(SUM(kpi_monthly[learning_days]), SUM(kpi_monthly[learners])), kpi_monthly[month] = m)
+		formatString: 0.0
+		displayFolder: Chỉ số
+		lineageTag: d225958d-d654-4eee-9870-7d0b45f990d2
+
+	measure 'Phút / ngày học T11' = VAR m = [Tháng BC] RETURN CALCULATE(AVERAGE(kpi_monthly[avg_minutes]), kpi_monthly[month] = m)
+		formatString: 0.0
+		displayFolder: Chỉ số
+		lineageTag: b8a35ae3-cff4-4ac6-9f04-84cb1c20c234
+
+	measure 'Tỷ trọng người học T11' = VAR m = [Tháng BC] RETURN DIVIDE(CALCULATE(SUM(learning_frequency[learners]), learning_frequency[month] = m), CALCULATE(SUM(learning_frequency[learners]), learning_frequency[month] = m, REMOVEFILTERS(learning_frequency[bucket], learning_frequency[bucket_order])))
+		formatString: 0.0%
+		displayFolder: Chỉ số
+		lineageTag: 8e2e233a-7728-4e2c-822e-f535464feb95
+
+	measure 'Người học theo loại T11' = VAR m = [Tháng BC] RETURN CALCULATE(SUM(learner_mix[learners]), learner_mix[month] = m)
+		formatString: #,0
+		displayFolder: Chỉ số
+		lineageTag: 781cb539-3b8e-4892-ab39-a8fd34a52ae9
+
+	measure 'Đăng ký ngày thường' = CALCULATE([Đăng ký], dim_date[is_peak] = FALSE())
+		formatString: #,0
+		displayFolder: Chỉ số
+		lineageTag: 303890a9-c1c7-4648-b4cd-c6bbe3153e8d
+
+	measure 'Đăng ký cao điểm' = CALCULATE([Đăng ký], dim_date[is_peak] = TRUE())
+		formatString: #,0
+		displayFolder: Chỉ số
+		lineageTag: 2d736829-448a-4f06-b466-e86a59a22c91
+
+	measure '% đăng ký cao điểm T11' = VAR m = [Tháng BC] RETURN DIVIDE(CALCULATE([Đăng ký cao điểm], dim_date[month_start] = m), [Đăng ký T11])
+		formatString: 0.0%
+		displayFolder: Chỉ số
+		lineageTag: 62215def-0652-499c-ab4f-1010aca422e2
+
+	measure 'Đăng ký / ngày ngoài cao điểm T11' = VAR m = [Tháng BC] RETURN CALCULATE([Đăng ký / ngày], dim_date[month_start] = m, dim_date[is_peak] = FALSE())
+		formatString: #,0.0
+		displayFolder: Chỉ số
+		lineageTag: 8d7b81da-e25d-419c-a10c-b27615db4e1b
+
+	measure 'Còn học ngày 7–13' = DIVIDE(SUM(first_week_behaviour[returned]), SUM(first_week_behaviour[users]))
+		formatString: 0.0%
+		displayFolder: Chỉ số
+		lineageTag: 1e31fe10-e131-455a-bd3b-e1639b6dbbc9
+
+	measure 'Quay lại theo ngày học đầu' = DIVIDE(SUM(first_learning_daily[r1_6_returned]), SUM(first_learning_daily[r1_6_eligible]))
+		formatString: 0.0%
+		displayFolder: Chỉ số
+		lineageTag: f44fe950-8435-4976-b247-5354d5b90a6e
+
+	measure 'Hoàn tất mobile' = CALCULATE([Hoàn tất đăng ký], dim_device[device] = "Mobile")
+		formatString: 0.0%
+		displayFolder: Chỉ số
+		lineageTag: 95602639-ad6f-4597-b8e6-20bc23b4ce71
+
+	measure 'Hoàn tất mobile khi lỗi' = CALCULATE([Hoàn tất mobile], dim_date[date_key] >= DATE(2026,11,17) && dim_date[date_key] <= DATE(2026,11,18))
+		formatString: 0.0%
+		displayFolder: Chỉ số
+		lineageTag: 2e9566e2-2273-4602-abb9-848e435d1837
+
+	measure 'Hoàn tất mobile ngày khác T11' = VAR m = [Tháng BC] RETURN CALCULATE([Hoàn tất mobile], dim_date[month_start] = m, dim_date[wave_order] <> 5)
+		formatString: 0.0%
+		displayFolder: Chỉ số
+		lineageTag: c7f2cfcf-7838-4108-993f-8ec095e73bdb
+
+	measure 'DAU mobile khi lỗi' = CALCULATE(AVERAGE(daily_trend[dau_mobile]), dim_date[date_key] >= DATE(2026,11,17) && dim_date[date_key] <= DATE(2026,11,18))
+		formatString: #,0
+		displayFolder: Chỉ số
+		lineageTag: e3745175-0712-49ca-95af-601b8634c94c
+
+	measure 'DAU mobile ngày khác T11' = VAR m = [Tháng BC] RETURN CALCULATE(AVERAGE(daily_trend[dau_mobile]), dim_date[month_start] = m, dim_date[wave_order] <> 5)
+		formatString: #,0
+		displayFolder: Chỉ số
+		lineageTag: 3ff9a40e-a133-4cf7-8d11-2f5403dfa26c
+
+	measure 'D7 đợt 11–12/11' = CALCULATE([D7], dim_date[wave_order] = 4)
+		formatString: 0.0%
+		displayFolder: Chỉ số
+		lineageTag: 5838b6cc-7628-4d1a-86de-abcf9f17656f
+
+	measure 'D7 đợt 23–24/11' = CALCULATE([D7], dim_date[wave_order] = 6)
+		formatString: 0.0%
+		displayFolder: Chỉ số
+		lineageTag: bc5382af-c8e1-4719-ad20-75da897d9c1f
+
+	measure 'D7 nếu đợt 11–12/11 đạt mức thường' = VAR m = [Tháng BC] VAR gain = SUMX(VALUES(dim_source[source]), VAR n = CALCULATE(SUM(cohort_daily[d7_eligible]), dim_date[wave_order] = 4) VAR k = CALCULATE(SUM(cohort_daily[d7_activated]), dim_date[wave_order] = 4) VAR b = CALCULATE([D7], dim_date[month_start] = m, dim_date[wave_order] <> 4) RETURN n * b - k) RETURN DIVIDE(CALCULATE(SUM(cohort_daily[d7_activated]), dim_date[month_start] = m) + gain, [Đủ quan sát D7 T11])
+		formatString: 0.0%
+		displayFolder: Chỉ số
+		lineageTag: 1ae455c5-704b-412f-adf3-46ea56f3021e
+
+	measure 'Quay lại: học đầu 11–18/11' = CALCULATE([Quay lại theo ngày học đầu], first_learning_daily[reg_month] = DATE(2026,11,1), dim_date[date_key] >= DATE(2026,11,11) && dim_date[date_key] <= DATE(2026,11,18))
+		formatString: 0.0%
+		displayFolder: Chỉ số
+		lineageTag: 1932934f-9907-439e-a2a0-dcadc331fc95
+
+	measure 'Quay lại: học đầu ngày khác' = CALCULATE([Quay lại theo ngày học đầu], first_learning_daily[reg_month] = DATE(2026,11,1), dim_date[date_key] < DATE(2026,11,11) || dim_date[date_key] > DATE(2026,11,18))
+		formatString: 0.0%
+		displayFolder: Chỉ số
+		lineageTag: bafc7115-f09c-455e-8386-f69f3cb8f1ff
+
+	measure 'sub Đăng ký' = "T9: " & FORMAT([Đăng ký T9],"#,0","vi-VN") & " | T10: " & FORMAT([Đăng ký T10],"#,0","vi-VN") & " | " & FORMAT(DIVIDE([Đăng ký T11]-[Đăng ký T10],[Đăng ký T10]),"+0.0%;-0.0%","vi-VN")
+		displayFolder: Phụ đề thẻ
+		lineageTag: afd5c22f-7748-4c49-bcd9-eaa39d72418a
+
+	measure 'sub Người học' = "T10: " & FORMAT([Người học T10],"#,0","vi-VN") & "  |  " & FORMAT(DIVIDE([Người học T11]-[Người học T10],[Người học T10]),"+0.0%;-0.0%","vi-VN")
+		displayFolder: Phụ đề thẻ
+		lineageTag: 6e516dd6-84f0-44f8-a05f-b22acfaeca84
+
+	measure 'sub Lượt truy cập' = "T10: " & FORMAT([Lượt truy cập T10],"#,0","vi-VN") & "  |  " & FORMAT(DIVIDE([Lượt truy cập T11]-[Lượt truy cập T10],[Lượt truy cập T10]),"+0.0%;-0.0%","vi-VN")
+		displayFolder: Phụ đề thẻ
+		lineageTag: 5b2712e0-21c5-4cf6-80f4-2c89f2b07f4c
+
+	measure 'sub DAU TB' = "T10: " & FORMAT([DAU TB T10],"#,0","vi-VN") & "  |  " & FORMAT(DIVIDE([DAU TB T11]-[DAU TB T10],[DAU TB T10]),"+0.0%;-0.0%","vi-VN")
+		displayFolder: Phụ đề thẻ
+		lineageTag: d9cd85fa-968e-4cc6-9056-d70def9caa96
+
+	measure 'sub D7' = "T10: " & FORMAT([D7 T10],"0.0%","vi-VN") & "  |  " & FORMAT(([D7 T11]-[D7 T10])*100,"+0.0;-0.0","vi-VN") & " điểm"
+		displayFolder: Phụ đề thẻ
+		lineageTag: 3a2b4f8b-abdf-48ea-a070-a9474f34d39b
+
+	measure 'sub Quay lại 1–6' = "T10: " & FORMAT([Quay lại 1–6 T10],"0.0%","vi-VN") & "  |  " & FORMAT(([Quay lại 1–6 T11]-[Quay lại 1–6 T10])*100,"+0.0;-0.0","vi-VN") & " điểm"
+		displayFolder: Phụ đề thẻ
+		lineageTag: 692a8845-5ad5-4a87-8cd1-15daf516780d
+
+	measure 'sub Quay lại 7–13' = "T10: " & FORMAT([Quay lại 7–13 T10],"0.0%","vi-VN") & "  |  " & FORMAT(([Quay lại 7–13 T11]-[Quay lại 7–13 T10])*100,"+0.0;-0.0","vi-VN") & " điểm"
+		displayFolder: Phụ đề thẻ
+		lineageTag: 0987c5b1-6a96-48a5-b878-00f0c73a6f11
+
+	measure 'sub Đăng ký / truy cập' = "T10: " & FORMAT([Đăng ký / truy cập T10],"0.0%","vi-VN") & "  |  " & FORMAT(([Đăng ký / truy cập T11]-[Đăng ký / truy cập T10])*100,"+0.0;-0.0","vi-VN") & " điểm"
+		displayFolder: Phụ đề thẻ
+		lineageTag: 1133ae85-a513-4d89-bde4-dbaf0bdd6baa
+
+	measure 'sub Hoàn tất đăng ký' = "T10: " & FORMAT([Hoàn tất đăng ký T10],"0.0%","vi-VN") & "  |  " & FORMAT(([Hoàn tất đăng ký T11]-[Hoàn tất đăng ký T10])*100,"+0.0;-0.0","vi-VN") & " điểm"
+		displayFolder: Phụ đề thẻ
+		lineageTag: c1f91dc0-76b9-4ada-88e6-a4f245dd5646
+
+	measure 'sub Đăng ký / ngày' = "T10: " & FORMAT([Đăng ký / ngày T10],"0.0","vi-VN") & "  |  " & FORMAT(DIVIDE([Đăng ký / ngày T11]-[Đăng ký / ngày T10],[Đăng ký / ngày T10]),"+0.0%;-0.0%","vi-VN")
+		displayFolder: Phụ đề thẻ
+		lineageTag: 157288bb-0253-4679-bc75-3dc6e3a10ee4
+
+	measure 'sub Ngày học / người' = "T10: " & FORMAT([Ngày học / người T10],"0.0","vi-VN") & "  |  " & FORMAT(DIVIDE([Ngày học / người T11]-[Ngày học / người T10],[Ngày học / người T10]),"+0.0%;-0.0%","vi-VN")
+		displayFolder: Phụ đề thẻ
+		lineageTag: eff4256b-8deb-4e87-a5b1-5f5b0fa13752
+
+	measure 'sub Phút / ngày học' = "T10: " & FORMAT([Phút / ngày học T10],"0.0","vi-VN") & "  |  " & FORMAT(DIVIDE([Phút / ngày học T11]-[Phút / ngày học T10],[Phút / ngày học T10]),"+0.0%;-0.0%","vi-VN")
+		displayFolder: Phụ đề thẻ
+		lineageTag: 53eb1fbb-a4b6-4ea6-8fd4-3e258ebd7576
+
+	measure 'sub Chưa học' = "trên " & FORMAT([Đủ quan sát D7 T11],"#,0","vi-VN") & " người đủ 7 ngày"
+		displayFolder: Phụ đề thẻ
+		lineageTag: c5bed2d7-dd38-4f61-9f14-360350d3bdbf
+
+	measure 'sub Cao điểm' = "5–6, 11–12, 23–24/11"
+		displayFolder: Phụ đề thẻ
+		lineageTag: 601e7ee7-7499-46d0-9e07-3127edf3b78f
+
+	measure 'sub Ngoài cao điểm' = "Cả T10: " & FORMAT([Đăng ký / ngày T10],"0.0","vi-VN")
+		displayFolder: Phụ đề thẻ
+		lineageTag: acab7cc8-a839-4b7f-843d-61ca6064b72d
+
+	measure 'sub Mobile' = "Ngày khác T11: " & FORMAT([Hoàn tất mobile ngày khác T11],"0.0%","vi-VN")
+		displayFolder: Phụ đề thẻ
+		lineageTag: 95d31705-80a1-48bc-a2fa-cfb8f7731d87
+
+	measure 'sub DAU mobile' = "Ngày khác T11: " & FORMAT([DAU mobile ngày khác T11],"#,0","vi-VN")
+		displayFolder: Phụ đề thẻ
+		lineageTag: d5f527fa-0199-4f84-8cf0-879724da51fa
+
+	measure 'sub D7 đợt' = "Đợt 23–24/11: " & FORMAT([D7 đợt 23–24/11],"0.0%","vi-VN")
+		displayFolder: Phụ đề thẻ
+		lineageTag: 17a0da9c-36e3-4382-b46a-23d943364282
+
+	measure 'sub D7 nếu' = "Thực tế T11: " & FORMAT([D7 T11],"0.0%","vi-VN")
+		displayFolder: Phụ đề thẻ
+		lineageTag: 29ce7072-a477-4ee5-81d3-697a6cf6714b
+
+	measure 'tt cao điểm' = FORMAT([% đăng ký cao điểm T11],"0%","vi-VN") & " đăng ký tháng 11 đến từ 6 ngày cao điểm"
+		displayFolder: Tiêu đề
+		lineageTag: 9e49d0ba-59e5-4cb5-99a1-7039f8a639d4
+
+	measure 'tt đợt' = "Đợt 11–12/11 chỉ đạt D7 " & FORMAT([D7 đợt 11–12/11],"0%","vi-VN") & ", đợt 23–24/11 đạt " & FORMAT([D7 đợt 23–24/11],"0%","vi-VN")
+		displayFolder: Tiêu đề
+		lineageTag: 3e222af1-a65a-4374-8b52-dcfc2c8d4490
+
+	measure 'tt tuần đầu' = "Học đều trong tuần đầu đi cùng khả năng học tiếp cao hơn: " & FORMAT(CALCULATE([Còn học ngày 7–13], first_week_behaviour[first_week_days] = 0),"0%","vi-VN") & " → " & FORMAT(CALCULATE([Còn học ngày 7–13], first_week_behaviour[first_week_days] = 4),"0%","vi-VN")
+		displayFolder: Tiêu đề
+		lineageTag: 1eab308f-6e91-460d-a506-5e853c0377eb
+
+	measure 'tt học đầu' = "Bắt đầu học 11–18/11: " & FORMAT([Quay lại: học đầu 11–18/11],"0%","vi-VN") & " quay lại, ngày khác " & FORMAT([Quay lại: học đầu ngày khác],"0%","vi-VN")
+		displayFolder: Tiêu đề
+		lineageTag: eb0c160a-7e9c-4b52-9128-8684654fe453
+
+	measure 'tt người học' = FORMAT(DIVIDE([Người học mới T11],[Người học T11]),"0%","vi-VN") & " người học T11 là đăng ký mới"
+		displayFolder: Tiêu đề
+		lineageTag: 0154a74d-3f06-4022-8fb2-c21d031f00da
+
+	measure 'Bắt đầu đăng ký' = SUM(acquisition_source_daily[started])
+		formatString: #,0
+		displayFolder: Chỉ số
+		lineageTag: 21229cf6-fa43-4e23-92f5-d9783d6ef306
+
+	measure 'Bắt đầu đăng ký T10' = VAR m = [Tháng trước] RETURN CALCULATE([Bắt đầu đăng ký], dim_date[month_start] = m)
+		formatString: #,0
+		displayFolder: Chỉ số
+		lineageTag: 4ac3b873-305c-42bb-a9e3-ef24630f822c
+
+	measure 'Bắt đầu đăng ký T11' = VAR m = [Tháng BC] RETURN CALCULATE([Bắt đầu đăng ký], dim_date[month_start] = m)
+		formatString: #,0
+		displayFolder: Chỉ số
+		lineageTag: 7717d36c-cb6d-44cf-b7ca-8e7e57a530ed
+
+	measure 'Tỷ trọng tần suất' = DIVIDE(SUM(learning_frequency[learners]), CALCULATE(SUM(learning_frequency[learners]), REMOVEFILTERS(learning_frequency[bucket], learning_frequency[bucket_order])))
+		formatString: 0%
+		displayFolder: Chỉ số
+		lineageTag: 80a83458-3c64-48f0-859b-7d82fc81f39e
+
+	measure 'tt kênh' = IF(ISFILTERED(dim_source[source]) || ISFILTERED(dim_device[device]), "D7 theo kênh", "Chất lượng khác nhau rõ giữa các kênh")
+		displayFolder: Tiêu đề
+		lineageTag: cca1f4da-63c9-4813-b5ab-e17a96db0552
+
+	measure 'tt tuần' = IF(ISFILTERED(dim_source[source]) || ISFILTERED(dim_device[device]), "D7 theo tuần đăng ký", "D7 thấp nhất ở tuần 9–15/11")
+		displayFolder: Tiêu đề
+		lineageTag: 3288b1e6-067a-4d24-b087-17b2e127bb13
+
+	measure 'tt thiết bị' = IF(ISFILTERED(dim_source[source]) || ISFILTERED(dim_device[device]), "D7 theo thiết bị", "Mobile bắt đầu học ít hơn")
+		displayFolder: Tiêu đề
+		lineageTag: afe93655-a2e2-4dfb-a29a-e4c3fa8ffca4
+
+	measure 'tt hiệu suất' = IF(ISFILTERED(dim_source[source]) || ISFILTERED(dim_device[device]), "Truy cập và D7 theo kênh", "TikTok đông truy cập nhất nhưng D7 thấp nhất")
+		displayFolder: Tiêu đề
+		lineageTag: c7f8000f-72cc-46c8-8da0-87d7a23349d6
+
+	measure 'D7 T11 trừ ĐK 10–18/11' = VAR m = [Tháng BC] RETURN CALCULATE([D7], dim_date[month_start] = m, dim_date[d7_hit] = FALSE())
+		formatString: 0.0%
+		displayFolder: Chỉ số
+		lineageTag: 2813b684-af7f-43ba-98ee-fa6529905dd5
+
+	measure 'Quay lại 1–6 T11 trừ sự cố' = CALCULATE([Quay lại theo ngày học đầu], first_learning_daily[reg_month] = DATE(2026,11,1), dim_date[r16_hit] = FALSE())
+		formatString: 0.0%
+		displayFolder: Chỉ số
+		lineageTag: ccf59351-fa30-4b1d-9955-89db6e794530
+
+	measure 'D7 theo nhóm sự cố' = DIVIDE(SUM(d7_incident[d7_activated]), SUM(d7_incident[d7_eligible]))
+		formatString: 0.0%
+		displayFolder: Chỉ số
+		lineageTag: 2c43057d-b282-4cf0-8afc-b6b6a62ab71c
+
+	measure 'Người học / 100 truy cập T11' = [Đăng ký / truy cập T11] * [D7 T11] * 100
+		formatString: 0.0
+		displayFolder: Chỉ số
+		lineageTag: 5eb85cf2-da28-464b-8c91-c4d527260dff
+
+	measure 'D7 mobile T11' = CALCULATE([D7 T11], dim_device[device] = "Mobile")
+		formatString: 0.0%
+		displayFolder: Chỉ số
+		lineageTag: 3e960f20-034f-4d86-b11f-8647c6d0716e
+
+	measure 'D7 desktop T11' = CALCULATE([D7 T11], dim_device[device] = "Desktop")
+		formatString: 0.0%
+		displayFolder: Chỉ số
+		lineageTag: a118656e-f682-4d88-9277-a56c0c4079c4
+
+	measure 'Chênh lệch D7 (điểm)' = SUM(d7_spread[spread_points])
+		formatString: 0
+		displayFolder: Chỉ số
+		lineageTag: b2691f01-3c0e-4550-b704-1cd8304995e5
+
+	measure 'Đã bắt đầu học (cộng dồn)' = VAR d = MAX(start_delay[delay_days]) RETURN DIVIDE(CALCULATE(SUM(start_delay[users]), start_delay[delay_days] >= 0 && start_delay[delay_days] <= d), CALCULATE(SUM(start_delay[users]), REMOVEFILTERS(start_delay[delay_days])))
+		formatString: 0%
+		displayFolder: Chỉ số
+		lineageTag: c984825d-8e13-43b7-8cbd-494829dc2b93
+
+	measure '% bắt đầu trong 3 ngày' = DIVIDE(CALCULATE(SUM(start_delay[users]), start_delay[delay_days] >= 0 && start_delay[delay_days] <= 3), CALCULATE(SUM(start_delay[users]), start_delay[delay_days] >= 0))
+		formatString: 0.0%
+		displayFolder: Chỉ số
+		lineageTag: 04ecb1c5-ea9b-4317-8e4e-d3af72ecad29
+
+	measure 'Tỷ trọng chủ đề đầu tiên' = DIVIDE(SUM(first_topic[learners]), CALCULATE(SUM(first_topic[learners]), REMOVEFILTERS(first_topic[topic], first_topic[topic_order])))
+		formatString: 0%
+		displayFolder: Chỉ số
+		lineageTag: 92151766-7d86-4293-b583-88cca7a4f3cb
+
+	measure 'Học tiếp sang T11' = DIVIDE(SUM(month_retention[still_t11]), SUM(month_retention[learners_t10]))
+		formatString: 0.0%
+		displayFolder: Chỉ số
+		lineageTag: 36b801c7-ec03-4af6-a47b-23b115f83aa8
+
+	measure 'Đăng ký T9' = CALCULATE([Đăng ký], dim_date[month_start] = EDATE(DATE(2026,11,1),-2))
+		formatString: #,0
+		displayFolder: Chỉ số
+		lineageTag: a4a9b3dc-7aa2-4dd9-8987-ada089224cd0
+
+	measure 'sub D7 mobile' = "Desktop: " & FORMAT([D7 desktop T11],"0.0%","vi-VN")
+		displayFolder: Phụ đề thẻ
+		lineageTag: bd8949f1-2730-4b7b-bf3d-eed91959be54
+
+	measure 'sub Học tiếp' = FORMAT(SUM(month_retention[still_t11]),"#,0","vi-VN") & "/" & FORMAT(SUM(month_retention[learners_t10]),"#,0","vi-VN") & " người học T10"
+		displayFolder: Phụ đề thẻ
+		lineageTag: a4890103-d622-41fc-896b-ac98140b0e1e
+
+	measure 'sub D7 trừ' = "Thô: " & FORMAT([D7 T11],"0.0%","vi-VN") & " | T10: " & FORMAT([D7 T10],"0.0%","vi-VN")
+		displayFolder: Phụ đề thẻ
+		lineageTag: d29a884a-49ef-42bc-89dc-9397ea896111
+
+	measure 'tt 100 truy cập' = IF(ISFILTERED(dim_source[source]) || ISFILTERED(dim_device[device]), "Người học từ 100 lượt truy cập", "100 lượt truy cập: Referral ra " & FORMAT(CALCULATE([Người học / 100 truy cập T11], dim_source[source] = "Referral"),"0.0","vi-VN") & " người học, TikTok " & FORMAT(CALCULATE([Người học / 100 truy cập T11], dim_source[source] = "TikTok"),"0.0","vi-VN"))
+		displayFolder: Tiêu đề
+		lineageTag: 6641664f-210f-4c3c-a4a5-6c585ba68049
+
+	measure 'tt bắt đầu' = FORMAT([% bắt đầu trong 3 ngày],"0%","vi-VN") & " người bắt đầu học làm điều đó trong 3 ngày đầu"
+		displayFolder: Tiêu đề
+		lineageTag: edf8ff96-4eb8-4a21-9f7b-b0e3ab8884fc
+
+	column x
+		dataType: string
+		isHidden
+		lineageTag: b24c6847-108e-4858-92ee-3f2d53f50c9d
+		summarizeBy: none
+		sourceColumn: x
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [x = text], {{""}})
+				in
+				    Source
+

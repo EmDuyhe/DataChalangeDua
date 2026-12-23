@@ -1,0 +1,80 @@
+====================================================================== 
+A. CHẤT LƯỢNG DỮ LIỆU GỐC
+dòng: 3887 10938 1098 14
+user_id trùng: 0 | trùng PK learning: 0 | trùng PK acq: 0 | event trùng ngày: 0
+learning không có user: 0
+học trước ngày ĐK: 0 | học CÙNG ngày ĐK nhưng trước giờ ĐK: 0
+minutes<=0: 0 lessons<0: 0 ex<0: 0
+started>visit: 0
+NULL: {'user_segment': 143, 'experience_level': 184}
+registered_at: 2026-09-01 00:16:00 2026-11-30 23:50:00 | activity: 2026-10-01 2026-11-30 | acq: 2026-10-01 2026-11-30
+giá trị phân loại lạ: {'acquisition_source': ['Community', 'Direct', 'Facebook', 'Organic Search', 'Referral', 'TikTok'], 'registration_device': ['Desktop', 'Mobile', 'Tablet']}
+ô có signups > started: 0 / 1098 | ô acq thiếu users: 311 | ô users thiếu acq: 0
+tổng signups Oct-Nov (users): 3379 | tổng started: 18873 | tổng visits: 65802
+====================================================================== 
+B. CHỈ SỐ LÕI (độc lập)
+2026-09 signups 508 | D7 nan (0/0) | R1-6 0.5203 (141/271) | R7-13 0.4944 (132/267) | kích hoạt không giới hạn cửa sổ 0.5354 (272)
+2026-10 signups 1384 | D7 0.5686 (787/1384) | R1-6 0.7317 (611/835) | R7-13 0.5964 (498/835) | kích hoạt không giới hạn cửa sổ 0.6033 (835)
+2026-11 signups 1995 | D7 0.5169 (841/1627) | R1-6 0.6759 (561/830) | R7-13 0.5627 (305/542) | kích hoạt không giới hạn cửa sổ 0.5358 (1069)
+         learners  ...  avg_min_per_learner
+month              ...                     
+2026-10      1029  ...           136.363460
+2026-11      1923  ...           139.089964
+
+[2 rows x 5 columns]
+d7: T11-T10 = -5.17pp  CI95 [-8.74,-1.61]  z=-2.84 p=0.004522
+r16: T11-T10 = -5.58pp  CI95 [-9.96,-1.20]  z=-2.50 p=0.01259
+r713: T11-T10 = -3.37pp  CI95 [-8.71,+1.97]  z=-1.24 p=0.2156
+====================================================================== 
+C. ĐỘ NHẠY ĐỊNH NGHĨA / CỬA SỔ QUAN SÁT
+2026-10 D7 không cắt cửa sổ: 56.9% | D7 '<7 ngày': 55.6% | D7 'cùng ngày': 19.6%
+2026-11 D7 không cắt cửa sổ: 51.2% | D7 '<7 ngày': 50.3% | D7 'cùng ngày': 18.4%
+2026-10 ngày 1-23: n=1043 D7=57.5% R1-6=72.5% (n=637) R7-13=60.0% (n=637)
+2026-11 ngày 1-23: n=1627 D7=51.7% R1-6=67.4% (n=811) R7-13=56.3% (n=542)
+2026-10 R1-6 chỉ user có first_date <= 2026-10-24: 72.1% (n=591)
+2026-11 R1-6 chỉ user có first_date <= 2026-11-24: 67.6% (n=830)
+2026-10 R1-6 chỉ user ĐK ngày 1-17 & bắt đầu <=7 ngày: 72.8% n= 452
+2026-11 R1-6 chỉ user ĐK ngày 1-17 & bắt đầu <=7 ngày: 65.2% n= 586
+====================================================================== 
+D. ĐỐI CHIẾU WORKBOOK (giá trị cache) VÀ WAREHOUSE
+OK   overview signups 2026-09: workbook=508 | tính lại=508
+OK   overview user có học 2026-09: workbook=272 | tính lại=272
+OK   overview kích hoạt 2026-09: workbook=0.5354330708661418 | tính lại=0.5354330708661418
+OK   overview %>=2 ngày học 2026-09: workbook=0.8235294117647058 | tính lại=0.8235294117647058
+OK   overview signups 2026-10: workbook=1384 | tính lại=1384
+OK   overview user có học 2026-10: workbook=835 | tính lại=835
+OK   overview kích hoạt 2026-10: workbook=0.6033236994219653 | tính lại=0.6033236994219653
+OK   overview %>=2 ngày học 2026-10: workbook=0.9161676646706587 | tính lại=0.9161676646706587
+OK   overview signups 2026-11: workbook=1995 | tính lại=1995
+OK   overview user có học 2026-11: workbook=1069 | tính lại=1069
+OK   overview kích hoạt 2026-11: workbook=0.5358395989974938 | tính lại=0.5358395989974938
+OK   overview %>=2 ngày học 2026-11: workbook=0.7577174929840973 | tính lại=0.7577174929840973
+OK   source_analysis visits Facebook: workbook=18858 | tính lại=18858
+OK   source_analysis signups Facebook: workbook=893 | tính lại=893
+OK   source_analysis visits TikTok: workbook=25059 | tính lại=25059
+OK   source_analysis signups TikTok: workbook=794 | tính lại=794
+OK   source_analysis visits Organic Search: workbook=8864 | tính lại=8864
+OK   source_analysis signups Organic Search: workbook=556 | tính lại=556
+OK   source_analysis visits Direct: workbook=4927 | tính lại=4927
+OK   source_analysis signups Direct: workbook=384 | tính lại=384
+OK   source_analysis visits Referral: workbook=3421 | tính lại=3421
+OK   source_analysis signups Referral: workbook=303 | tính lại=303
+OK   source_analysis visits Community: workbook=4673 | tính lại=4673
+OK   source_analysis signups Community: workbook=449 | tính lại=449
+OK   daily_trend DAU & đăng ký 61 ngày: số ngày lệch: workbook=0 | tính lại=0
+ô lỗi (#REF!, #DIV/0!...) trong các sheet phân tích: [] 0
+ô lỗi trong interaction_check: [] 0
+Traceback (most recent call last):
+  File "C:\Users\Admin\OneDrive\Máy tính\Intern Project\DataChalangeDua\audit\01_recompute.py", line 141, in <module>
+    k = pd.read_parquet(ROOT / "powerbi" / "data" / "kpi_monthly.parquet")
+  File "C:\Users\Admin\OneDrive\Máy tính\Intern Project\DataChalangeDua\.venv\Lib\site-packages\pandas\io\parquet.py", line 757, in read_parquet
+    impl = get_engine(engine)
+  File "C:\Users\Admin\OneDrive\Máy tính\Intern Project\DataChalangeDua\.venv\Lib\site-packages\pandas\io\parquet.py", line 73, in get_engine
+    raise ImportError(
+    ...<7 lines>...
+    )
+ImportError: Unable to find a usable engine; tried using: 'pyarrow', 'fastparquet'.
+A suitable version of pyarrow or fastparquet is required for parquet support.
+Trying to import the above resulted in these errors:
+ - `Import pyarrow` failed. pyarrow is required for parquet support. Use pip, conda, or your preferred package management tool to install the pyarrow package.
+ - `Import fastparquet` failed. fastparquet is required for parquet support. Use pip, conda, or your preferred package management tool to install the fastparquet package.

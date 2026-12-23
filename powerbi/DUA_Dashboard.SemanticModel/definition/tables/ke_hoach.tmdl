@@ -1,0 +1,42 @@
+table ke_hoach
+	lineageTag: c5a5e9c7-9b92-4023-af60-8272596e3cf3
+
+	column 'Ưu tiên'
+		dataType: int64
+		lineageTag: 92106b5e-d4cb-46d1-83e2-5cf5c403914a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Ưu tiên]
+
+	column 'Vấn đề'
+		dataType: string
+		lineageTag: bebe3fac-7ca1-4cac-88fc-eb34e66758bd
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Vấn đề]
+
+	column 'Căn cứ T11'
+		dataType: string
+		lineageTag: 39e82267-f5ea-452c-8008-7bf2dfc79406
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Căn cứ T11]
+
+	column 'Hoạt động tháng 12'
+		dataType: string
+		lineageTag: a998b960-3f3d-4276-9904-76d5dc15253e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Hoạt động tháng 12]
+
+	column 'Chỉ số và mục tiêu'
+		dataType: string
+		lineageTag: e40f3ffb-6c15-4007-9b6e-c00d759f80bd
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Chỉ số và mục tiêu]
+
+	partition ke_hoach = calculated
+		mode: import
+		source = UNION(ROW("Ưu tiên", 1, "Vấn đề", "TikTok, Facebook đông người nhưng ít học", "Căn cứ T11", "D7: TikTok " & FORMAT(CALCULATE([D7 T11], dim_source[source] = "TikTok"),"0%","vi-VN") & ", Facebook " & FORMAT(CALCULATE([D7 T11], dim_source[source] = "Facebook"),"0%","vi-VN") & "; Community " & FORMAT(CALCULATE([D7 T11], dim_source[source] = "Community"),"0%","vi-VN"), "Hoạt động tháng 12", "Dẫn thẳng vào bài đầu (người mới: Excel, Data Fundamentals); nhắc ngày 1 và 3; thử A/B", "Chỉ số và mục tiêu", "TikTok, Facebook +5 điểm so với mức ngoài sự cố; D7 chung 59% (nền " & FORMAT([D7 T11 trừ ĐK 10–18/11],"0%","vi-VN") & ")"), ROW("Ưu tiên", 2, "Vấn đề", "Các đợt quảng bá chất lượng chênh lệch", "Căn cứ T11", "D7 đợt 11–12/11 " & FORMAT([D7 đợt 11–12/11],"0%","vi-VN") & ", đợt 23–24/11 " & FORMAT([D7 đợt 23–24/11],"0%","vi-VN"), "Hoạt động tháng 12", "3 đợt học cùng bạn bè như 23–24/11; mỗi đợt gắn một bài học đầu", "Chỉ số và mục tiêu", "Khoảng 2.000 đăng ký; D7 mỗi đợt từ 56%"), ROW("Ưu tiên", 3, "Vấn đề", "Nhịp học chưa đều", "Căn cứ T11", "Quay lại ngày 1–6: " & FORMAT([Quay lại 1–6 T11],"0%","vi-VN") & ", ngoài sự cố " & FORMAT([Quay lại 1–6 T11 trừ sự cố],"0%","vi-VN") & "; thứ 7 vắng nhất", "Hoạt động tháng 12", "Thử thách học ít nhất 2 ngày trong tuần đầu; nhắc học giữa và cuối tuần", "Chỉ số và mục tiêu", "Quay lại ngày 1–6 đạt 75%"), ROW("Ưu tiên", 4, "Vấn đề", "Lỗi trên mobile", "Căn cứ T11", "Hoàn tất đăng ký 17–18/11 còn " & FORMAT([Hoàn tất mobile khi lỗi],"0.0%","vi-VN"), "Hoạt động tháng 12", "Theo dõi hằng ngày đăng ký và điểm danh mobile, đặt cảnh báo", "Chỉ số và mục tiêu", "Hoàn tất đăng ký mobile giữ khoảng " & FORMAT([Hoàn tất mobile ngày khác T11],"0%","vi-VN")))
+

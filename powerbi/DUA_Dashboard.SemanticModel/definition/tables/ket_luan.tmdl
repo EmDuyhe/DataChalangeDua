@@ -1,0 +1,21 @@
+table ket_luan
+	lineageTag: 05792316-f748-4b29-a637-ce73d131d8bb
+
+	column #
+		dataType: int64
+		lineageTag: 1bd03209-54d8-4ee8-8c05-ea172f3f29e7
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [#]
+
+	column 'Kết luận'
+		dataType: string
+		lineageTag: e71b7690-3377-4034-ba63-cd98ae9d62e5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Kết luận]
+
+	partition ket_luan = calculated
+		mode: import
+		source = UNION(ROW("#", 1, "Kết luận", "Đăng ký tăng " & FORMAT(DIVIDE([Đăng ký T11]-[Đăng ký T10],[Đăng ký T10]),"0.0%","vi-VN") & ", nhưng " & FORMAT([% đăng ký cao điểm T11],"0%","vi-VN") & " đến từ 6 ngày cao điểm."), ROW("#", 2, "Kết luận", "D7 giảm từ " & FORMAT([D7 T10],"0.0%","vi-VN") & " xuống " & FORMAT([D7 T11],"0.0%","vi-VN") & ". Trừ nhóm đăng ký 10–18/11 thì đạt " & FORMAT([D7 T11 trừ ĐK 10–18/11],"0.0%","vi-VN") & ", gần bằng T10."), ROW("#", 3, "Kết luận", "Kênh khác nhau nhiều nhất: 100 lượt truy cập Referral ra " & FORMAT(CALCULATE([Người học / 100 truy cập T11], dim_source[source] = "Referral"),"0.0","vi-VN") & " người học, TikTok " & FORMAT(CALCULATE([Người học / 100 truy cập T11], dim_source[source] = "TikTok"),"0.0","vi-VN") & "."), ROW("#", 4, "Kết luận", "Người học tăng " & FORMAT(DIVIDE([Người học T11]-[Người học T10],[Người học T10]),"0.0%","vi-VN") & "; riêng người học mới tăng " & FORMAT(DIVIDE([Người học mới T11]-[Người học mới T10],[Người học mới T10]),"0.0%","vi-VN") & "."), ROW("#", 5, "Kết luận", "Ưu tiên T12: đưa người mới vào học trong 3 ngày đầu, bắt đầu từ TikTok và Facebook."))
+

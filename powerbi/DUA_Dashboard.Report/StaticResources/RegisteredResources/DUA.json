@@ -1,0 +1,31 @@
+{
+  "name": "DUA",
+  "dataColors": [
+    "#24508F",
+    "#EE4FA8",
+    "#1E9E75",
+    "#8A94A6",
+    "#7FA6DB",
+    "#C98A1B"
+  ],
+  "foreground": "#1F2A44",
+  "background": "#FFFFFF",
+  "tableAccent": "#24508F",
+  "textClasses": {
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 9,
+      "color": "#5B6579"
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 11,
+      "color": "#1F2A44"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 24,
+      "color": "#24508F"
+    }
+  }
+}

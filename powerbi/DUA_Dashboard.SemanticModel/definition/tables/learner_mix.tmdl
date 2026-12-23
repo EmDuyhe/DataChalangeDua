@@ -1,0 +1,31 @@
+table learner_mix
+	lineageTag: cb0ce23b-0123-48c5-b4be-26c21396098f
+
+	column month
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: ab5ac3e6-6025-486d-bd40-c223be27ca35
+		summarizeBy: none
+		sourceColumn: month
+
+	column learner_type
+		dataType: string
+		lineageTag: a97720fd-d535-4928-9b83-c26c391979c5
+		summarizeBy: none
+		sourceColumn: learner_type
+
+	column learners
+		dataType: int64
+		formatString: #,0
+		lineageTag: b6797399-0a17-40ce-b5c7-d3784ea23dec
+		summarizeBy: none
+		sourceColumn: learners
+
+	partition learner_mix = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "learner_mix.parquet"))
+				in
+				    Source
+

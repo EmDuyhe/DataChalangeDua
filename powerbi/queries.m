@@ -17,6 +17,8 @@
 //
 // Các tên bảng: kpi_monthly, daily_trend, quality, first_week_behaviour, learner_mix,
 //               signup_funnel_daily, dim_date
+// Bảng thêm cho DUA_Dashboard.pbip: cohort_daily, acquisition_source_daily, first_learning_daily, learning_frequency,
+//   d7_incident, d7_spread, start_delay, first_topic, month_retention
 //
 // --- Hoặc nạp cả 7 bảng bằng MỘT query trả về bảng gồm Name + Data (rồi tách thành query riêng) ---
 let

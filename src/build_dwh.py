@@ -41,7 +41,16 @@ EXPORTS = {
     "first_week_behaviour": "mart.first_week_behaviour ORDER BY first_week_days",
     "learner_mix": "mart.learner_mix",
     "signup_funnel_daily": "mart.signup_funnel_daily ORDER BY date, device",
-    "dim_date": "core.dim_date ORDER BY date_key",
+    "dim_date": "mart.dim_date ORDER BY date_key",
+    "cohort_daily": "mart.cohort_daily ORDER BY reg_date, source, device",
+    "acquisition_source_daily": "mart.acquisition_source_daily ORDER BY date, source, device",
+    "first_learning_daily": "mart.first_learning_daily ORDER BY first_date, reg_month",
+    "learning_frequency": "mart.learning_frequency ORDER BY month, bucket_order",
+    "d7_incident": "mart.d7_incident ORDER BY label_order",
+    "d7_spread": "mart.d7_spread ORDER BY spread_points DESC",
+    "start_delay": "mart.start_delay ORDER BY source, device, delay_days",
+    "first_topic": "mart.first_topic ORDER BY experience, topic_order",
+    "month_retention": "mart.month_retention ORDER BY source",
 }
 TOLERANCE = 0.05  # điểm phần trăm, sai số làm tròn
 
@@ -132,6 +141,35 @@ def run_checks(con: duckdb.DuckDBPyConnection) -> list[tuple[str, str, str, bool
     eq("Tổng learner_mix T11", scalar(con, "SELECT SUM(learners) FROM mart.learner_mix WHERE month = DATE '2026-11-01'"), 1923)
     eq("daily_trend số dòng", scalar(con, "SELECT COUNT(*) FROM mart.daily_trend"), 91)
     eq("Tổng signups signup_funnel_daily", scalar(con, "SELECT SUM(signups) FROM mart.signup_funnel_daily"), 3379)
+
+    # bảng cho dashboard: tổng phải khớp kpi_monthly
+    for m, tag in (("2026-10-01", "T10"), ("2026-11-01", "T11")):
+        got = con.execute(f"""SELECT SUM(users), SUM(d7_eligible), SUM(d7_activated), SUM(r1_6_eligible),
+            SUM(r1_6_returned), SUM(r7_13_eligible), SUM(r7_13_returned) FROM mart.cohort_daily
+            WHERE date_trunc('month', reg_date) = DATE '{m}'""").fetchone()
+        want = con.execute(f"""SELECT signups, d7_eligible, d7_activated, r1_6_eligible, r1_6_returned,
+            r7_13_eligible, r7_13_returned FROM mart.kpi_monthly WHERE month = DATE '{m}'""").fetchone()
+        eq(f"cohort_daily khớp kpi_monthly {tag}", tuple(map(int, got)), tuple(map(int, want)))
+        eq(f"learning_frequency khớp người học {tag}",
+           scalar(con, f"SELECT SUM(learners) FROM mart.learning_frequency WHERE month = DATE '{m}'"),
+           scalar(con, f"SELECT learners FROM mart.kpi_monthly WHERE month = DATE '{m}'"))
+    eq("acquisition_source_daily khớp phễu", con.execute(
+        "SELECT SUM(visits), SUM(started), SUM(signups) FROM mart.acquisition_source_daily").fetchone(),
+       con.execute("SELECT SUM(visits), SUM(started), SUM(signups) FROM mart.signup_funnel_daily").fetchone())
+
+    # bảng bổ sung (mục 5 trong warehouse.sql): tổng phải khớp bảng chính
+    d7 = tuple(map(int, con.execute("SELECT SUM(d7_eligible), SUM(d7_activated) FROM mart.kpi_monthly").fetchone()))
+    eq("d7_incident khớp kpi_monthly", tuple(map(int, con.execute(
+        "SELECT SUM(d7_eligible), SUM(d7_activated) FROM mart.d7_incident").fetchone())), d7)
+    eq("start_delay khớp kpi_monthly", tuple(map(int, con.execute(
+        "SELECT SUM(users), SUM(users) FILTER (WHERE delay_days >= 0) FROM mart.start_delay").fetchone())), d7)
+    eq("first_topic khớp số người từng học", scalar(con, "SELECT SUM(learners) FROM mart.first_topic"),
+       scalar(con, "SELECT COUNT(DISTINCT user_id) FROM stg.daily_attendance"))
+    eq("month_retention khớp learner_mix", tuple(map(int, con.execute(
+        "SELECT SUM(learners_t10), SUM(still_t11) FROM mart.month_retention").fetchone())),
+       (scalar(con, "SELECT learners FROM mart.kpi_monthly WHERE month = DATE '2026-10-01'"),
+        scalar(con, """SELECT learners FROM mart.learner_mix
+            WHERE month = DATE '2026-11-01' AND learner_type = 'Học tiếp từ tháng trước'""")))
 
     # first_week_behaviour
     fw = dict(con.execute("SELECT first_week_days, r7_13_rate FROM mart.first_week_behaviour").fetchall())

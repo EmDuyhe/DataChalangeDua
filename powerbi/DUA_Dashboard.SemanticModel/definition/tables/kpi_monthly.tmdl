@@ -1,0 +1,105 @@
+table kpi_monthly
+	lineageTag: 8e9dbe5f-fa79-4c26-92b8-2b7005bfc596
+
+	column month
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 7b658701-9580-4d8f-bc49-28d9a0398b91
+		summarizeBy: none
+		sourceColumn: month
+
+	column signups
+		dataType: int64
+		formatString: #,0
+		lineageTag: 34cff1c0-dc17-4bb0-a481-95509061a97f
+		summarizeBy: none
+		sourceColumn: signups
+
+	column d7_rate
+		dataType: double
+		lineageTag: 0294d257-1acc-470d-9d50-228311daa424
+		summarizeBy: none
+		sourceColumn: d7_rate
+
+	column d7_eligible
+		dataType: int64
+		formatString: #,0
+		lineageTag: e2435c1c-ed0a-454f-9599-b98c4d62f031
+		summarizeBy: none
+		sourceColumn: d7_eligible
+
+	column d7_activated
+		dataType: int64
+		formatString: #,0
+		lineageTag: 4996bb6c-b905-45a7-a4c1-84f2afb9775b
+		summarizeBy: none
+		sourceColumn: d7_activated
+
+	column learners
+		dataType: int64
+		formatString: #,0
+		lineageTag: 02829832-76f6-47ec-9dff-00f0bbe96187
+		summarizeBy: none
+		sourceColumn: learners
+
+	column learning_days
+		dataType: int64
+		formatString: #,0
+		lineageTag: e3ef0e77-f68a-4197-9e4b-04bab1e69025
+		summarizeBy: none
+		sourceColumn: learning_days
+
+	column avg_minutes
+		dataType: double
+		lineageTag: adeb3624-b367-446b-804a-e2f8a2f6bb8e
+		summarizeBy: none
+		sourceColumn: avg_minutes
+
+	column r1_6_rate
+		dataType: double
+		lineageTag: 7016b8b0-7d5d-41d0-9040-630da0286db4
+		summarizeBy: none
+		sourceColumn: r1_6_rate
+
+	column r1_6_eligible
+		dataType: int64
+		formatString: #,0
+		lineageTag: 3511479f-af03-441d-a191-2444f601c1cc
+		summarizeBy: none
+		sourceColumn: r1_6_eligible
+
+	column r1_6_returned
+		dataType: int64
+		formatString: #,0
+		lineageTag: 2e288197-72b4-4cc0-adb2-c516e9382b3e
+		summarizeBy: none
+		sourceColumn: r1_6_returned
+
+	column r7_13_rate
+		dataType: double
+		lineageTag: 91b72311-2633-410d-b1b0-94da8d0a2b7a
+		summarizeBy: none
+		sourceColumn: r7_13_rate
+
+	column r7_13_eligible
+		dataType: int64
+		formatString: #,0
+		lineageTag: db27263f-a31b-4e15-9a4f-af08ade0e94c
+		summarizeBy: none
+		sourceColumn: r7_13_eligible
+
+	column r7_13_returned
+		dataType: int64
+		formatString: #,0
+		lineageTag: 53d44809-f093-4528-9878-ee7a75d7178b
+		summarizeBy: none
+		sourceColumn: r7_13_returned
+
+	partition kpi_monthly = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "kpi_monthly.parquet"))
+				in
+				    Source
+

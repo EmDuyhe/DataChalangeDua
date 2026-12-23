@@ -1,0 +1,51 @@
+table acquisition_source_daily
+	lineageTag: 52c7d078-3459-4b75-b5af-17a9857c98bb
+
+	column date
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: cb7fd074-f3cf-4432-bf2f-b758f75eb86e
+		summarizeBy: none
+		sourceColumn: date
+
+	column source
+		dataType: string
+		lineageTag: 0b2d8004-768f-4d48-9349-f5b62480b26d
+		summarizeBy: none
+		sourceColumn: source
+
+	column device
+		dataType: string
+		lineageTag: 4352ffc7-0c72-496e-9d25-7a8f152324e6
+		summarizeBy: none
+		sourceColumn: device
+
+	column visits
+		dataType: int64
+		formatString: #,0
+		lineageTag: 66517b80-9674-4cc9-9bfe-c4b99961c1ce
+		summarizeBy: none
+		sourceColumn: visits
+
+	column started
+		dataType: int64
+		formatString: #,0
+		lineageTag: 4793f720-38a9-4265-b325-5ed712f13162
+		summarizeBy: none
+		sourceColumn: started
+
+	column signups
+		dataType: int64
+		formatString: #,0
+		lineageTag: 1baa6fbd-1689-4b26-b44b-8dbcccac4263
+		summarizeBy: none
+		sourceColumn: signups
+
+	partition acquisition_source_daily = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "acquisition_source_daily.parquet"))
+				in
+				    Source
+

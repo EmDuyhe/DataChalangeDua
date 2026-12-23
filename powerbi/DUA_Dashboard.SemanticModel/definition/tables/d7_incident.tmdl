@@ -1,0 +1,39 @@
+table d7_incident
+	lineageTag: 929c5318-593b-4def-8a56-fb34ca8edc6a
+
+	column label
+		dataType: string
+		lineageTag: 0b83fb15-2295-47e8-b3e1-4854d5665965
+		summarizeBy: none
+		sourceColumn: label
+		sortByColumn: label_order
+
+	column label_order
+		dataType: int64
+		formatString: #,0
+		lineageTag: 2c5a873d-3693-4e2e-b41d-7352ae921926
+		summarizeBy: none
+		sourceColumn: label_order
+
+	column d7_eligible
+		dataType: int64
+		formatString: #,0
+		lineageTag: 42bf369c-a44a-430d-80e4-73c5f5f239f8
+		summarizeBy: none
+		sourceColumn: d7_eligible
+
+	column d7_activated
+		dataType: int64
+		formatString: #,0
+		lineageTag: b434eb4c-9984-4d8c-a962-615e9e34c311
+		summarizeBy: none
+		sourceColumn: d7_activated
+
+	partition d7_incident = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "d7_incident.parquet"))
+				in
+				    Source
+

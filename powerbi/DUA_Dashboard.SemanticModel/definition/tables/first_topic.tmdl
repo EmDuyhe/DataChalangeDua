@@ -1,0 +1,46 @@
+table first_topic
+	lineageTag: 6ee005f8-1737-44b4-a433-bda0acbc7159
+
+	column experience
+		dataType: string
+		lineageTag: 4f40a3af-ee8a-46bd-9009-42e9340bf107
+		summarizeBy: none
+		sourceColumn: experience
+		sortByColumn: experience_order
+
+	column topic
+		dataType: string
+		lineageTag: 6c059ac8-48c9-4057-a5e0-63be3edd17ee
+		summarizeBy: none
+		sourceColumn: topic
+		sortByColumn: topic_order
+
+	column topic_order
+		dataType: int64
+		formatString: #,0
+		lineageTag: 943d20b2-c32d-4694-9bbd-415fa96bf106
+		summarizeBy: none
+		sourceColumn: topic_order
+
+	column learners
+		dataType: int64
+		formatString: #,0
+		lineageTag: dce0155c-340a-4681-8707-8e48f3151684
+		summarizeBy: none
+		sourceColumn: learners
+
+	column experience_order
+		dataType: int64
+		formatString: #,0
+		lineageTag: 7156b286-49e0-457d-a17d-c262ff35755e
+		summarizeBy: none
+		sourceColumn: experience_order
+
+	partition first_topic = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "first_topic.parquet"))
+				in
+				    Source
+

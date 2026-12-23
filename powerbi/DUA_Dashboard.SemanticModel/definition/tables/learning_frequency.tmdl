@@ -1,0 +1,44 @@
+table learning_frequency
+	lineageTag: be1312ce-babb-492a-b1b0-5a62953c3713
+
+	column month
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 27466930-101a-4855-b6de-be053bb4b860
+		summarizeBy: none
+		sourceColumn: month
+
+	column bucket
+		dataType: string
+		lineageTag: 4db0bbb6-01ce-4a3b-9d93-32f2f32b29ab
+		summarizeBy: none
+		sourceColumn: bucket
+		sortByColumn: bucket_order
+
+	column bucket_order
+		dataType: int64
+		formatString: #,0
+		lineageTag: c22d2680-05e1-4691-8f13-a6eeaaad2ea6
+		summarizeBy: none
+		sourceColumn: bucket_order
+
+	column learners
+		dataType: int64
+		formatString: #,0
+		lineageTag: d29626e2-7f02-47fe-81bd-4a55c4ea090b
+		summarizeBy: none
+		sourceColumn: learners
+
+	column month_vn = "T" & MONTH(learning_frequency[month])
+		dataType: string
+		lineageTag: 56f1aac7-9c4b-46ad-bdc2-56356d7fe465
+		summarizeBy: none
+
+	partition learning_frequency = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "learning_frequency.parquet"))
+				in
+				    Source
+

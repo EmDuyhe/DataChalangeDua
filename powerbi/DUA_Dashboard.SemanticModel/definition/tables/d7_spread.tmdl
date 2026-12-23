@@ -1,0 +1,47 @@
+table d7_spread
+	lineageTag: 3c527277-4cac-4139-b3dc-796062f2f432
+
+	column trait
+		dataType: string
+		lineageTag: b7366f9e-89f2-4a61-b6fd-e34038c5a22e
+		summarizeBy: none
+		sourceColumn: trait
+
+	column spread_points
+		dataType: double
+		lineageTag: 0070adef-095b-48b2-a2ac-6d824f808c5b
+		summarizeBy: none
+		sourceColumn: spread_points
+
+	column best_level
+		dataType: string
+		lineageTag: 0ed8b7af-9d2c-4cbf-88c9-bc1c878de1ad
+		summarizeBy: none
+		sourceColumn: best_level
+
+	column best_d7
+		dataType: double
+		lineageTag: f4b2080f-4b27-4c45-abdb-1473625e6f3a
+		summarizeBy: none
+		sourceColumn: best_d7
+
+	column worst_level
+		dataType: string
+		lineageTag: 095f5bbe-0197-4583-b33e-585e4a36077b
+		summarizeBy: none
+		sourceColumn: worst_level
+
+	column worst_d7
+		dataType: double
+		lineageTag: 00a98022-63dc-4dfe-9c5d-b0ae8316ddd8
+		summarizeBy: none
+		sourceColumn: worst_d7
+
+	partition d7_spread = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "d7_spread.parquet"))
+				in
+				    Source
+

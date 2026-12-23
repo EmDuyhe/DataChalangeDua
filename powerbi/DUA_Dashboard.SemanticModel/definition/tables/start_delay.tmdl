@@ -1,0 +1,37 @@
+table start_delay
+	lineageTag: 7f06fc93-2b0d-4358-9b34-b215d1788fdf
+
+	column source
+		dataType: string
+		lineageTag: 861ded73-2b1c-4e3e-adf5-78803785bc79
+		summarizeBy: none
+		sourceColumn: source
+
+	column device
+		dataType: string
+		lineageTag: 64ebcf8f-0f8a-4bad-b114-37df7c7c1a66
+		summarizeBy: none
+		sourceColumn: device
+
+	column delay_days
+		dataType: int64
+		formatString: #,0
+		lineageTag: 1363b9b3-1763-41f9-a34e-9f0ffb299cd4
+		summarizeBy: none
+		sourceColumn: delay_days
+
+	column users
+		dataType: int64
+		formatString: #,0
+		lineageTag: 2d15cf2d-e171-43d6-bd98-e15b88d81be4
+		summarizeBy: none
+		sourceColumn: users
+
+	partition start_delay = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "start_delay.parquet"))
+				in
+				    Source
+

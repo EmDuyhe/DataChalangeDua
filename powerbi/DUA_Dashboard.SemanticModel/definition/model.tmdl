@@ -1,0 +1,31 @@
+model Model
+	culture: vi-VN
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: vi-VN
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table _Measures
+ref table dim_date
+ref table cohort_daily
+ref table acquisition_source_daily
+ref table first_learning_daily
+ref table learning_frequency
+ref table learner_mix
+ref table kpi_monthly
+ref table daily_trend
+ref table first_week_behaviour
+ref table dim_source
+ref table dim_device
+ref table ket_luan
+ref table ke_hoach
+ref table d7_incident
+ref table d7_spread
+ref table start_delay
+ref table first_topic
+ref table month_retention
+
+ref cultureInfo vi-VN
+

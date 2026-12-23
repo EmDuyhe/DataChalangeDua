@@ -1,0 +1,64 @@
+table daily_trend
+	lineageTag: 3d614252-fbac-4c09-b15a-e7a00b9a8404
+
+	column date
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: d950192e-98ff-4b3e-8118-ac902212e222
+		summarizeBy: none
+		sourceColumn: date
+
+	column iso_dow
+		dataType: int64
+		formatString: #,0
+		lineageTag: 25d66a82-f8e4-45b1-ac5b-7ade1d81e6e4
+		summarizeBy: none
+		sourceColumn: iso_dow
+
+	column day_name
+		dataType: string
+		lineageTag: 7c0a07db-19de-4a3a-b45d-0d067c56e5e4
+		summarizeBy: none
+		sourceColumn: day_name
+
+	column signups
+		dataType: int64
+		formatString: #,0
+		lineageTag: 55b2bf33-37cb-4eea-8b11-0951464ea565
+		summarizeBy: none
+		sourceColumn: signups
+
+	column dau
+		dataType: int64
+		formatString: #,0
+		lineageTag: b6cfc359-a64e-4da5-acd2-99496a81017a
+		summarizeBy: none
+		sourceColumn: dau
+
+	column dau_mobile
+		dataType: int64
+		formatString: #,0
+		lineageTag: bde90815-6111-484c-9cd0-4488912c2149
+		summarizeBy: none
+		sourceColumn: dau_mobile
+
+	column event_area
+		dataType: string
+		lineageTag: be9b1418-9eb0-4d28-aa44-af57959c2e84
+		summarizeBy: none
+		sourceColumn: event_area
+
+	column event_description
+		dataType: string
+		lineageTag: 09433d6f-64c6-411f-b01a-99a303475fa6
+		summarizeBy: none
+		sourceColumn: event_description
+
+	partition daily_trend = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "daily_trend.parquet"))
+				in
+				    Source
+

@@ -1,0 +1,19 @@
+table dim_device
+	lineageTag: 936c9c12-e39b-417e-99f9-8794035f4d5f
+
+	column device
+		dataType: string
+		isKey
+		lineageTag: 54662bee-cc78-46df-baed-d7558850b87e
+		summarizeBy: none
+		sourceColumn: device
+
+	partition dim_device = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "cohort_daily.parquet")),
+				    Result = Table.Distinct(Table.SelectColumns(Source, {"device"}))
+				in
+				    Result
+

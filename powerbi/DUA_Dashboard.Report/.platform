@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "DUA_Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "5248f86e-d078-4ca3-acc8-3af46d2c391c"
+  }
+}

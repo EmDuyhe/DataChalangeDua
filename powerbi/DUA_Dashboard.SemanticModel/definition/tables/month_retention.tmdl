@@ -1,0 +1,31 @@
+table month_retention
+	lineageTag: 9521a5bd-26af-4588-8972-1ad8916f6d41
+
+	column source
+		dataType: string
+		lineageTag: b4303718-3064-4090-b4ad-2c2101c86440
+		summarizeBy: none
+		sourceColumn: source
+
+	column learners_t10
+		dataType: int64
+		formatString: #,0
+		lineageTag: c5cdc074-ae9b-4ff8-8d97-242e9bd2c1e1
+		summarizeBy: none
+		sourceColumn: learners_t10
+
+	column still_t11
+		dataType: int64
+		formatString: #,0
+		lineageTag: 806a61b4-741d-41d5-8bf6-d8b0af3f5f24
+		summarizeBy: none
+		sourceColumn: still_t11
+
+	partition month_retention = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "month_retention.parquet"))
+				in
+				    Source
+

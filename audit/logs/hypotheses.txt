@@ -1,0 +1,247 @@
+
+==============================================================================
+H1. Đăng ký 1384 -> 1995; người học 1029 -> 1923
+==============================================================================
+signups: {'2026-09': 508, '2026-10': 1384, '2026-11': 1995} | tăng 44.1% | trên ngày: Oct 44.6, Nov 66.5 (+49.0%)
+type     Học tiếp từ tháng trước  Người cũ khác  Đăng ký mới
+m                                                           
+2026-10                        0            252          777
+2026-11                      776             78         1069
+MAU: {'2026-10': 1029, '2026-11': 1923}
+Người học MỚI (đăng ký và học trong cùng tháng): 777 -> 1069 (+37.6%)
+Phần tăng MAU do 'Học tiếp từ tháng trước' (không có ở T10 vì dữ liệu học bắt đầu 01/10): 776 / tổng tăng 894
+ngày học/người học: {'2026-10': 3.82, '2026-11': 3.64} | học theo thời gian ngày: {'2026-10': 126.8, '2026-11': 233.5}
+Tuần đầu 01-07/10 (mở học) DAU TB: 81; 25-31/10: 167
+
+==============================================================================
+H2. D7 56,9% -> 51,7%; quay lại D1-6 73,2% -> 67,6%
+==============================================================================
+D7: T10 56.9% (n=1384, CI 54.2%-59.5%) | T11 51.7% (n=1627, CI 49.3%-54.1%) | Δ -5.17pp [-8.74,-1.61] p=0.0045
+R1-6: T10 73.2% (n=835, CI 70.1%-76.1%) | T11 67.6% (n=830, CI 64.3%-70.7%) | Δ -5.58pp [-9.96,-1.20] p=0.0126
+R7-13: T10 59.6% (n=835, CI 56.3%-62.9%) | T11 56.3% (n=542, CI 52.1%-60.4%) | Δ -3.37pp [-8.71,+1.97] p=0.2156
+R1-6 T11: user có cửa sổ +1..+6 trùng 17-18/11: n=258, R1-6=56.6% | không trùng: n=572, R1-6=72.6%
+  T11 (bỏ cửa sổ trùng sự cố) vs T10: 72.6% vs 73.2%, Δ -0.62pp p=0.7967
+                              mean  size
+overlap registration_device             
+False   Desktop              0.729   225
+        Mobile               0.720   322
+        Tablet               0.760    25
+True    Desktop              0.594    96
+        Mobile               0.539   152
+        Tablet               0.700    10
+R7-13 T11: trùng sự cố n=292 53.1% | không trùng n=250 60.0%
+                                       mean  size
+win                                              
+Khác                                 0.5637   997
+ĐK 10-18/11 (cửa sổ D7 trùng sự cố)  0.4429   630
+                         n     d7  ci_lo  ci_hi
+wk                                             
+2026-09-28/2026-10-04  175  0.571  0.497  0.642
+2026-10-05/2026-10-11  305  0.626  0.571  0.679
+2026-10-12/2026-10-18  324  0.559  0.504  0.612
+2026-10-19/2026-10-25  305  0.525  0.469  0.580
+2026-10-26/2026-11-01  323  0.551  0.497  0.604
+2026-11-02/2026-11-08  497  0.523  0.479  0.567
+2026-11-09/2026-11-15  580  0.441  0.401  0.482
+2026-11-16/2026-11-22  328  0.579  0.525  0.631
+2026-11-23/2026-11-29  174  0.644  0.570  0.711
+
+==============================================================================
+H3. Ngày 5-6, 11-12, 23-24/11 tạo khoảng 87% mức tăng đăng ký
+==============================================================================
+T11 1995, T10 1384, mức tăng 611 | 6 ngày spike: 837 (42.0% tổng T11) | ngày thường T11 TB 48.25 | T10 TB/ngày 44.65
+  excess (spike - 6*TB ngày thường T11) / mức tăng = 89.6%
+  excess (spike - 6*TB T10) / mức tăng = 93.1%
+  excess (spike - 6*median T11) / mức tăng = 83.0%
+  nếu T11 chỉ có ngày thường: 30*48.25 = 1448 (+4.6% so với T10; trên ngày: +8.1%)
+  cùng kỳ ngày 1-30: T10=1352, T11=1995 (tăng 643)
+  ngày vượt median+3*MAD ở T11: {'05': 154, '11': 238, '12': 100, '23': 174} | median 55 MAD 13.3
+  Oct cùng quy tắc: {'12': 88}
+  top-6 ngày chiếm: Oct 25.9%, Nov 42.0%
+  6 ngày spike: Nov 6 = 84, Nov 12 = 100, Nov 24 = 87 (so với TB thường 48.2)
+    d event_area                                                                 description
+10-03  Community                                            Chia sẻ duaedu.net đến cộng đồng
+10-12   Facebook                                                      Ra mắt lớp học SQL mới
+10-21    Product                                               Cập nhật giao diện trang chủ.
+11-02    Product                                               Bổ sung nội dung bài tập SQL.
+11-05     TikTok                          Video giới thiệu thử thách học Data được đăng tải.
+11-08  Community                                        Tổ chức hoạt động học tập cuối tuần.
+11-11   Facebook                                                         Chia sẻ lớp học mới
+11-13    Product                                         Cập nhật trang giới thiệu khóa học.
+11-17  Technical Ghi nhận phản ánh khó truy cập hoặc điểm danh trên một số thiết bị di động.
+11-18  Technical                     Đội kỹ thuật triển khai bản sửa lỗi; tiếp tục theo dõi.
+11-21  Community                                 Thông báo lịch thử thách học tập tiếp theo.
+11-23  Community                Khởi động chương trình học cùng bạn bè và chia sẻ thử thách.
+11-26    Product                                             Bổ sung bài thực hành Power BI.
+11-29  Community                               Nhắc người học tổng kết hoạt động cuối tháng.
+acquisition_source  Community  Direct  ...  Referral  TikTok
+spike                                  ...                  
+False                   0.120   0.117  ...     0.101   0.218
+True                    0.151   0.080  ...     0.094   0.283
+
+[2 rows x 6 columns]
+  D7 theo cohort: spike vs thường (T11, ĐK<=23/11):
+         mean  size
+spike              
+False  0.5781   877
+True   0.4453   750
+
+==============================================================================
+H4. Phần lớn mức giảm D7 nằm trong từng kênh, không do đổi cơ cấu kênh
+==============================================================================
+Δ D7 tổng (cohort T11 ĐK <=23/11 vs T10): -5.17pp
+  acquisition_source   cơ cấu -1.10pp | trong nhóm -4.08pp | tổng -5.17pp  (trong nhóm = 79% mức giảm)
+  registration_device  cơ cấu -0.36pp | trong nhóm -4.81pp | tổng -5.17pp  (trong nhóm = 93% mức giảm)
+  segment              cơ cấu +0.12pp | trong nhóm -5.29pp | tổng -5.17pp  (trong nhóm = 102% mức giảm)
+  experience           cơ cấu +0.01pp | trong nhóm -5.18pp | tổng -5.17pp  (trong nhóm = 100% mức giảm)
+  region               cơ cấu +0.02pp | trong nhóm -5.19pp | tổng -5.17pp  (trong nhóm = 100% mức giảm)
+  sd                   cơ cấu -1.19pp | trong nhóm -3.99pp  (trong nhóm = 77%)
+  sdsx                 cơ cấu -1.22pp | trong nhóm -4.22pp  (trong nhóm = 82%)
+                    n10  d7_10  n11  d7_11     Δpp      p
+acquisition_source                                       
+Community           184  0.717  207  0.725   0.725  0.873
+Direct              182  0.588  161  0.584  -0.406  0.939
+Facebook            352  0.534  461  0.471  -6.338  0.073
+Organic Search      255  0.678  229  0.563 -11.511  0.009
+Referral            107  0.692  153  0.758   6.658  0.234
+TikTok              304  0.372  416  0.325  -4.719  0.188
+                     n10  d7_10   n11  d7_11
+registration_device                         
+Desktop              493  0.643   531  0.614
+Mobile               846  0.525  1036  0.463
+Tablet                45  0.578    60  0.583
+  Kiểm tra Simpson/biên: D7 theo tuần ĐK của từng nguồn (số nguồn giảm): 4 / 6
+
+==============================================================================
+H5. User Facebook ĐK 11-12/11 có D7 ~36%, thấp hơn hẳn
+==============================================================================
+Facebook 11-12/11: 63/174 = 36.2%, Wilson CI 29.4%-43.6%
+  Facebook T11 các ngày khác: 53.7% (n=287) | Facebook T10: 53.4% (n=352)
+  p so với Facebook T11 ngày khác: 0.0003
+  Nguồn khác cùng 2 ngày: 30.5% (n=164)
+  Mọi nguồn 11-12/11: 33.4% (n=338)
+  Quét 31 cửa sổ (nguồn x 1-2 ngày, n>=30): p<0.05: 19 (kỳ vọng ngẫu nhiên ~2); p<0.01: 18; Bonferroni 0.05/31=0.00161 -> 10 cửa sổ
+  source start  span   n     d7       z      p
+  TikTok 11-11     2  89 0.2022 -5.9403 0.0000
+  TikTok 11-12     2  40 0.1750 -4.3272 0.0000
+  TikTok 11-11     1  59 0.2373 -4.2980 0.0000
+  TikTok 11-12     1  30 0.1333 -4.2042 0.0000
+Facebook 11-11     2 174 0.3621 -4.0871 0.0000
+  TikTok 11-10     2  69 0.2754 -4.0151 0.0001
+  Cửa sổ Facebook 11-12/11: [{'source': 'Facebook', 'start': '11-11', 'span': 2, 'n': 174, 'd7': 0.3621, 'z': -4.0871, 'p': 0.0}]
+  Hoán vị (300 lần): xác suất thấy ít nhất 1 cửa sổ cực đoan bằng cửa sổ cực đoan nhất đã thấy (p=0.00000) = 0.00
+  D7 Facebook theo spike/không: {(0, 0): {'mean': 0.584, 'size': 654}, (0, 1): {'mean': 0.473, 'size': 512}, (1, 0): {'mean': 0.561, 'size': 223}, (1, 1): {'mean': 0.387, 'size': 238}}
+
+==============================================================================
+H6. Sự cố 17-18/11: hoàn tất đăng ký mobile ~4% (ngày lân cận ~20%)
+==============================================================================
+            visit_sessions  signup_started_sessions  signups  signup/started  signup/visit  started/visit
+date                                                                                                     
+2026-11-10             552                      145       33           0.228         0.060          0.263
+2026-11-11            2727                      963      171           0.178         0.063          0.353
+2026-11-12            1372                      354       70           0.198         0.051          0.258
+2026-11-13             480                      132       24           0.182         0.050          0.275
+2026-11-14             431                      124       27           0.218         0.063          0.288
+2026-11-15             496                      152       27           0.178         0.054          0.306
+2026-11-16             545                      148       35           0.236         0.064          0.272
+2026-11-17            1087                      345       11           0.032         0.010          0.317
+2026-11-18             980                      308       15           0.049         0.015          0.314
+2026-11-19             745                      231       48           0.208         0.064          0.310
+2026-11-20             775                      232       40           0.172         0.052          0.299
+2026-11-21             591                      177       35           0.198         0.059          0.299
+2026-11-22             464                      125       30           0.240         0.065          0.269
+2026-11-23            1112                      344       92           0.267         0.083          0.309
+2026-11-24             534                      172       39           0.227         0.073          0.322
+2026-11-25             617                      184       38           0.207         0.062          0.298
+lân cận (10-25/11 trừ 17-18) – gộp: signup/started 0.204 signup/visit 0.062 started/visit 0.304 | TB visits/ngày 817 started/ngày 249 signups/ngày 50.6
+17-18/11 – gộp: signup/started 0.040 signup/visit 0.013 started/visit 0.316 | TB visits/ngày 1034 started/ngày 326 signups/ngày 13.0
+  TB Oct-Nov (trừ 17-18) signup/visit mobile: 0.057, started/visit: 0.296, signup/started: 0.193
+                visit_sessions_10_16  visit_sessions_17_18  visit_x  signup_started_sessions_10_16  signup_started_sessions_17_18  started_x
+source                                                                                                                                      
+Community                      31.00                  76.0     2.45                           8.57                           19.5       2.28
+Direct                         38.86                  51.0     1.31                           9.86                           14.0       1.42
+Facebook                      426.57                 230.5     0.54                         128.00                           65.0       0.51
+Organic Search                 60.00                 181.5     3.02                          17.86                           55.0       3.08
+Referral                       28.86                  44.0     1.52                           8.29                           15.5       1.87
+TikTok                        358.00                 450.5     1.26                         115.71                          157.5       1.36
+Desktop visits TB 17-18: 36 vs 10-16: 67
+Tablet visits TB 17-18: 22 vs 10-16: 25
+signups mọi thiết bị 17-18/11: [19, 27] | TB 10-16/11: 83.4
+Số 'signups' mobile 17/11, 18/11: [11, 15] | started: [345, 308] | visits: [1087, 980]
+DAU mobile (học) 15-19/11: {Timestamp('2026-11-15 00:00:00'): 100, Timestamp('2026-11-16 00:00:00'): 150, Timestamp('2026-11-17 00:00:00'): 22, Timestamp('2026-11-18 00:00:00'): 25, Timestamp('2026-11-19 00:00:00'): 136}
+DAU desktop (học) 15-19/11: {Timestamp('2026-11-15 00:00:00'): 65, Timestamp('2026-11-16 00:00:00'): 106, Timestamp('2026-11-17 00:00:00'): 67, Timestamp('2026-11-18 00:00:00'): 55, Timestamp('2026-11-19 00:00:00'): 89}
+
+==============================================================================
+H7. Số ngày học tuần đầu gắn với còn học ở ngày 7-13 (38% -> 83%)
+==============================================================================
+Phân phối đầy đủ days_1_6 = 0..6 (workbook/warehouse gộp >=4):
+      size   mean     lo     hi
+d1_6                           
+0      539  0.380  0.340  0.422
+1      487  0.573  0.529  0.616
+2      321  0.685  0.633  0.734
+3      194  0.747  0.682  0.803
+4       74  0.811  0.707  0.884
+5       24  0.875  0.690  0.957
+6        5  1.000  0.566  1.000
+Logistic điều chỉnh (nguồn, thiết bị, segment, experience, region, tháng ĐK): OR mỗi +1 ngày học tuần đầu = 1.69 (CI 1.54-1.86); LR chi2=131.9
+  tầng theo registration_device: nhóm 0 -> nhóm 4
+ x                        0      4
+registration_device              
+Desktop              0.426  0.880
+Mobile               0.347  0.788
+Tablet               0.478  1.000
+  tầng theo reg_month: nhóm 0 -> nhóm 4
+ x              0      4
+reg_month              
+2026-09    0.294  0.909
+2026-10    0.393  0.824
+2026-11    0.423  0.833
+  tầng theo acquisition_source: nhóm 0 -> nhóm 4
+ x                       0      4
+acquisition_source              
+Community           0.362  0.741
+Direct              0.305  1.000
+Facebook            0.381  0.810
+Organic Search      0.414  0.864
+Referral            0.364  0.950
+TikTok              0.412  0.600
+  Bỏ user có cửa sổ trùng sự cố: nhóm0 36.0% (n=347) nhóm4 81.7% (n=82)
+  Còn học ngày 14-20 theo nhóm tuần đầu (n=1383): {0: 0.322, 1: 0.439, 2: 0.539, 3: 0.703, 4: 0.76}
+  Chỉ cần 'có >=1 ngày quay lại 1-6' (nhị phân) giải thích bao nhiêu: nhóm 0 38.0% vs >=1 66.1%
+
+==============================================================================
+H8. Chưa đủ bằng chứng về tương tác segment x experience x device x source
+==============================================================================
+Phạm vi giống workbook: n=2522 (từ 3011)
+outcome                  cặp    n  df  LR chi2      p  p_holm
+     D7 segment x experience 2522   4   3.6091 0.4615  1.0000
+     D7     segment x device 2522   2   4.5107 0.1048  0.6290
+     D7     segment x source 2522  10  12.4220 0.2578  1.0000
+     D7  experience x device 2522   2   1.9537 0.3765  1.0000
+     D7  experience x source 2522  10   9.3946 0.4951  1.0000
+     D7      device x source 2522   5   2.1441 0.8289  1.0000
+   R1-6 segment x experience 1398   4   5.4882 0.2408  0.9631
+   R1-6     segment x device 1398   2   0.4510 0.7981  1.0000
+   R1-6     segment x source 1398  10  12.0263 0.2833  0.9631
+   R1-6  experience x device 1398   2   0.3057 0.8583  1.0000
+   R1-6  experience x source 1398  10  17.1616 0.0709  0.4252
+   R1-6      device x source 1398   5   7.5838 0.1807  0.9036
+  hiệu ứng chính segment                LR chi2=    4.0 df=2 p=0.134
+  hiệu ứng chính experience             LR chi2=    1.1 df=2 p=0.5752
+  hiệu ứng chính registration_device    LR chi2=   10.4 df=1 p=0.001287
+  hiệu ứng chính acquisition_source     LR chi2=  181.7 df=5 p=0
+  hiệu ứng chính reg_month              LR chi2=    6.0 df=1 p=0.01395
+  cỡ mẫu ô segment x device: {('Chuyển ngành', 'Desktop'): 226, ('Chuyển ngành', 'Mobile'): 452, ('Người đi làm', 'Desktop'): 292, ('Người đi làm', 'Mobile'): 532, ('Sinh viên', 'Desktop'): 364, ('Sinh viên', 'Mobile'): 656}
+  Với ô n=226, sai số chuẩn của một tỷ lệ ~3.3pp; tương phản 2x2 có SE ~4.0pp -> chỉ phát hiện tương tác > ~11pp (power 80%)
+
+==============================================================================
+H9. Mục tiêu T12: D7 57%, quay lại D1-6 73%
+==============================================================================
+D7: T10=56.86% T11=51.69% -> mục tiêu 57% ≈ quay về T10 (cần +5.3pp)
+R1-6: T10=73.17% T11=67.59% -> mục tiêu 73% ≈ quay về T10 (cần +5.4pp)
+D7 theo tuần ĐK: min 44.1% max 64.4% (độ lệch chuẩn 6.0pp) -> 57% nằm trong dải dao động tuần thường: 4
+  số tuần ĐK có D7>=57%: 4/9 (tất cả thuộc tháng: ['2026-09-28/2026-10-04', '2026-10-05/2026-10-11', '2026-11-16/2026-11-22', '2026-11-23/2026-11-29'])
+R1-6 theo tuần ĐK: {'2026-09-28/2026-10-04': {'mean': 0.748, 'size': 107}, '2026-10-05/2026-10-11': {'mean': 0.736, 'size': 197}, '2026-10-12/2026-10-18': {'mean': 0.724, 'size': 196}, '2026-10-19/2026-10-25': {'mean': 0.694, 'size': 173}, '2026-10-26/2026-11-01': {'mean': 0.773, 'size': 185}, '2026-11-02/2026-11-08': {'mean': 0.698, 'size': 281}, '2026-11-09/2026-11-15': {'mean': 0.582, 'size': 263}, '2026-11-16/2026-11-22': {'mean': 0.713, 'size': 171}, '2026-11-23/2026-11-29': {'mean': 0.772, 'size': 92}}
+D7 của cohort ĐK 1-24/12 chỉ đo được sau 31/12; cohort ĐK 25-31/12 sau 7/1/2027. Đề bài yêu cầu mục tiêu 'tháng 12' – cần nêu rõ cohort-tháng nào, mốc đo nào.
+Nếu T12 có số ĐK như T11 (1995): nâng D7 từ 51.7% lên 57% = thêm ~106 user kích hoạt trong 7 ngày

@@ -1,0 +1,38 @@
+table first_week_behaviour
+	lineageTag: 3a87a7f1-c387-412f-926e-71b2517965dd
+
+	column first_week_days
+		dataType: int64
+		formatString: #,0
+		lineageTag: a585a3e3-e92b-4405-8413-8dad69b937c1
+		summarizeBy: none
+		sourceColumn: first_week_days
+
+	column users
+		dataType: int64
+		formatString: #,0
+		lineageTag: 0bfe6275-ea7f-497c-b966-e1d6506c2880
+		summarizeBy: none
+		sourceColumn: users
+
+	column returned
+		dataType: int64
+		formatString: #,0
+		lineageTag: b70d358c-b27b-400c-9350-a3dffc14409e
+		summarizeBy: none
+		sourceColumn: returned
+
+	column r7_13_rate
+		dataType: double
+		lineageTag: 1a83a58c-4568-4f10-87ef-097854836e89
+		summarizeBy: none
+		sourceColumn: r7_13_rate
+
+	partition first_week_behaviour = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "first_week_behaviour.parquet"))
+				in
+				    Source
+
